@@ -17,14 +17,14 @@ PlanIt je desktop aplikacija namijenjena jednostavnijem i preglednijem planiranj
 
 | Oznaka | Naziv | Kratki opis | Odgovorni član tima |
 |--------|--------|--------------|---------------------|
-| F01 | Prijava korisnika u sustav | Sustav mora omogućiti prijavu korisnika unosom korisničkog imena i lozinke te provjeru vjerodostojnosti u bazi podataka. | Ana Bilić |
+| F01 | Upravljanje korisničkim računom | Sustav mora omogućiti prijavu, registraciju i odjavu korisnika| **Ana Bilić** |
 | F02 | Administracija korisnika | Sustav mora omogućiti administratoru pregled, dodavanje, izmjenu i brisanje korisnika u centralnoj bazi podataka. | Ana Bilić |
 | F03 | Upravljanje događajima (CRUD) | Sustav mora omogućiti kreiranje, pregled, izmjenu i brisanje događaja uz pohranu osnovnih informacija o događaju poput naziva, opisa, datuma, lokacije i organizatora. | Marina Jendrašić|
 | F04 | Generiranje letaka za događaje | Sustav mora omogućiti generiranje promotivnih letaka u PDF formatu s osnovnim informacijama o događaju i pripadajućim QR kodom. | Marija Bilić |
 | F05 | Slanje e-mail pozivnica | Sustav mora omogućiti organizatoru slanje e-mail pozivnica korisnicima s osnovnim informacijama o događaju i poveznicom za potvrdu dolaska. | Marija Bilić |
 | F06 | Određivanje zaduženja za događaje | Sustav mora omogućiti organizatoru dodjelu zaduženja pojedinim korisnicima uz unos opisa zadatka i statusa izvršenja. | Marina Jendrašić |
 | F07 | Prenošenje fotografija s događaja | Sustav mora omogućiti učitavanje i pohranu fotografija vezanih uz pojedini događaj uz spremanje putanje datoteke u bazu podataka. | Ana Bilić |
-| F08 | Pregled povratnih informacija za događaj | Sustav mora omogućiti organizatoru pregled povratnih informacija i ocjena koje su sudionici ostavili nakon održanog događaja. | Marina Jendrašić |
+| F08 | Upravljanje To-Do listom | Organizatoru omogućuje kreiranje, uređivanje i brisanje To-Do stavki povezanih s pojedinim događajem. | Marina Jendrašić |
 | F09 | Generiranje izvještaja o događajima | Sustav mora omogućiti generiranje izvještaja o broju kreiranih, održanih i otkazanih događaja te njihovoj posjećenosti u određenom vremenskom razdoblju. | Marija Bilić |
 
 ## Tehnologije i oprema
