@@ -20,7 +20,7 @@ PlanIt je desktop aplikacija namijenjena jednostavnijem i preglednijem planiranj
 | F01 | Upravljanje korisničkim računom | Sustav mora omogućiti prijavu, registraciju i odjavu korisnika| **Ana Bilić** |
 | F02 | Unos osobnog osvrta na događaj | Organizatoru događaja omogućuje unos osobnog osvrta i bilješki nakon završetka događaja. | Ana Bilić |
 | F03 | Upravljanje događajima (CRUD) | Sustav mora omogućiti kreiranje, pregled, izmjenu i brisanje događaja uz pohranu osnovnih informacija o događaju poput naziva, opisa, datuma, lokacije i organizatora. | Marina Jendrašić|
-| F04 | Generiranje letaka za događaje | Sustav mora omogućiti generiranje promotivnih letaka u PDF formatu s osnovnim informacijama o događaju i pripadajućim QR kodom. | Marija Bilić |
+| F04 | Generiranje letaka za događaje | Sustav mora omogućiti generiranje promotivnih letaka u PDF formatu s osnovnim informacijama o događaju. | Marija Bilić |
 | F05 | Slanje e-mail pozivnica | Sustav mora omogućiti organizatoru slanje e-mail pozivnica korisnicima s osnovnim informacijama o događaju. | Marija Bilić |
 | F06 | Određivanje zaduženja za događaje | Sustav mora omogućiti organizatoru dodjelu zaduženja pojedinim korisnicima uz unos opisa zadatka i statusa izvršenja. | Marina Jendrašić |
 | F07 | Prenošenje fotografija s događaja | Sustav mora omogućiti učitavanje i pohranu fotografija vezanih uz pojedini događaj uz spremanje putanje datoteke u bazu podataka. | Ana Bilić |
