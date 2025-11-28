@@ -25,7 +25,7 @@ PlanIt je desktop aplikacija namijenjena jednostavnijem i preglednijem planiranj
 | F06 | Određivanje zaduženja za događaje | Sustav mora omogućiti organizatoru dodjelu zaduženja pojedinim korisnicima uz unos opisa zadatka i statusa izvršenja. | Marina Jendrašić |
 | F07 | Prenošenje fotografija s događaja | Sustav mora omogućiti učitavanje i pohranu fotografija vezanih uz pojedini događaj uz spremanje putanje datoteke u bazu podataka. | Ana Bilić |
 | F08 | Upravljanje To-Do listom | Organizatoru omogućuje kreiranje, uređivanje i brisanje To-Do stavki povezanih s pojedinim događajem. | Marina Jendrašić |
-| F09 | Generiranje izvještaja o događajima | Sustav mora omogućiti generiranje izvještaja o broju kreiranih, održanih i otkazanih događaja te njihovoj posjećenosti u određenom vremenskom razdoblju. | Marija Bilić |
+| F09 | Generiranje izvještaja o događajima | Sustav mora omogućiti generiranje izvještaja o broju kreiranih, održanih i otkazanih događaja. | Marija Bilić |
 
 ## Tehnologije i oprema
 <p align="justify">
