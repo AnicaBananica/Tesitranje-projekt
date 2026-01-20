@@ -1,9 +1,15 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36804.6 d17.14
+VisualStudioVersion = 17.14.36804.6
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PlanIt", "PlanIt\PlanIt.csproj", "{6549A3C0-ACDE-484A-A243-7FAA5A0A5165}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EntitiesLayer", "EntitiesLayer\EntitiesLayer.csproj", "{8660BD17-840C-4BC3-87D5-CDEE5CF29BC4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAccessLayer\DataAccessLayer.csproj", "{312CA83D-929D-4645-9E14-99B0ED0FD306}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BussinesLayer", "BussinesLayer\BussinesLayer.csproj", "{2136C558-CAD4-45F1-A5C7-31E835C1E39B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +21,18 @@ Global
 		{6549A3C0-ACDE-484A-A243-7FAA5A0A5165}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6549A3C0-ACDE-484A-A243-7FAA5A0A5165}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6549A3C0-ACDE-484A-A243-7FAA5A0A5165}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8660BD17-840C-4BC3-87D5-CDEE5CF29BC4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8660BD17-840C-4BC3-87D5-CDEE5CF29BC4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8660BD17-840C-4BC3-87D5-CDEE5CF29BC4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8660BD17-840C-4BC3-87D5-CDEE5CF29BC4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{312CA83D-929D-4645-9E14-99B0ED0FD306}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{312CA83D-929D-4645-9E14-99B0ED0FD306}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{312CA83D-929D-4645-9E14-99B0ED0FD306}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{312CA83D-929D-4645-9E14-99B0ED0FD306}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2136C558-CAD4-45F1-A5C7-31E835C1E39B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2136C558-CAD4-45F1-A5C7-31E835C1E39B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2136C558-CAD4-45F1-A5C7-31E835C1E39B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2136C558-CAD4-45F1-A5C7-31E835C1E39B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
