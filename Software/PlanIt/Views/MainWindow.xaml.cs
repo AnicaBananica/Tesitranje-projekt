@@ -16,11 +16,13 @@ namespace PlanIt.Views
             InitializeComponent();
             CurrentUser = user;
             UpdateLanguage();
+            MainFrame.Navigate(new EventsPage());
         }
 
         private void BtnHome_Click(object sender, RoutedEventArgs e)
         {
             SetActiveButton(btnHome);
+            MainFrame.Navigate(new EventsPage());
         }
 
         private void BtnArhiva_Click(object sender, RoutedEventArgs e)
@@ -104,6 +106,11 @@ namespace PlanIt.Views
             btnArhiva.Content = LanguageManager.GetString("EventArchive");
             btnStatistika.Content = LanguageManager.GetString("EventStatistics");
             btnLogout.Content = LanguageManager.GetString("Logout");
+        }
+
+        private void btnAddEvent_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }

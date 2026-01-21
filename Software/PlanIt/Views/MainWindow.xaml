@@ -141,6 +141,9 @@
                                    FontSize="16"
                                    Foreground="#3C3C3C"
                                    VerticalAlignment="Center"/>
+                        
+                        
+                        
                         <Button Content="✕" 
                                 HorizontalAlignment="Right"
                                 Background="Transparent"

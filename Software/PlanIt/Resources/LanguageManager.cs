@@ -41,7 +41,8 @@ namespace PlanIt.Resources
                     { "Save", "Spremi" },
                     { "Cancel", "Odustani" },
                     { "Delete", "Obriši" },
-                    { "Edit", "Uredi" }
+                    { "Edit", "Uredi" },
+                    {"Add event","Dodaj novi događaj" }
                 }
             },
             {
@@ -77,7 +78,9 @@ namespace PlanIt.Resources
                     { "Save", "Save" },
                     { "Cancel", "Cancel" },
                     { "Delete", "Delete" },
-                    { "Edit", "Edit" }
+                    { "Edit", "Edit" },
+                    {"Add event","Add new event" }
+
                 }
             }
         };
