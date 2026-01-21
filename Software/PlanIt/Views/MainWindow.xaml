@@ -3,10 +3,161 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PlanIt.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+        Title="PlanIt" 
+        Height="700" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <Style x:Key="MenuButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#3C3C3C"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="15,0,0,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F5F5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ActiveMenuButton" TargetType="Button" BasedOn="{StaticResource MenuButton}">
+            <Setter Property="Background" Value="#FF4081"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E91E63"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="10" Background="White" BorderBrush="#E0E0E0" BorderThickness="1">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#FAFAFA" CornerRadius="10,0,0,10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="20,20,20,30">
+                        <StackPanel Orientation="Horizontal">
+                            <Border CornerRadius="10" Width="50" Height="50">
+                                <Image Source="/Assets/logo.png" 
+                   Width="35" Height="35"
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="PlanIt" 
+                   FontSize="24" 
+                   FontWeight="Bold" 
+                   Foreground="#3C3C3C"
+                   VerticalAlignment="Center"
+                   Margin="10,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Margin="10,0">
+                        <Button x:Name="btnHome" 
+                                Content="🏠  Home" 
+                                Style="{StaticResource ActiveMenuButton}"
+                                Click="BtnHome_Click"/>
+                        <Button x:Name="btnArhiva" 
+                                Content="📋  Arhiva događaja" 
+                                Style="{StaticResource MenuButton}"
+                                Margin="0,5,0,0"
+                                Click="BtnArhiva_Click"/>
+                        <Button x:Name="btnStatistika" 
+                                Content="📊  Statistika događaja" 
+                                Style="{StaticResource MenuButton}"
+                                Margin="0,5,0,0"
+                                Click="BtnStatistika_Click"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Margin="15,0,15,20">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
+                            <TextBlock x:Name="txtHR" 
+                                       Text="HR" 
+                                       FontSize="14" 
+                                       FontWeight="Bold"
+                                       Foreground="#FF4081"
+                                       Cursor="Hand"
+                                       MouseLeftButtonDown="TxtHR_Click"/>
+                            <TextBlock Text=" / " 
+                                       FontSize="14" 
+                                       Foreground="#888888"/>
+                            <TextBlock x:Name="txtEN" 
+                                       Text="EN" 
+                                       FontSize="12"
+                                       Foreground="#888888"
+                                       Cursor="Hand"
+                                       MouseLeftButtonDown="TxtEN_Click"/>
+                        </StackPanel>
+
+                        <Button x:Name="btnLogout"
+                                Content="↩  Odjavi se" 
+                                Style="{StaticResource MenuButton}"
+                                Click="BtnLogout_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1">
+                    <Grid Margin="20,15">
+                        <TextBlock x:Name="txtWelcome" 
+                                   Text="Dobrodošli!" 
+                                   FontSize="16"
+                                   Foreground="#3C3C3C"
+                                   VerticalAlignment="Center"/>
+                        <Button Content="✕" 
+                                HorizontalAlignment="Right"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="#888888"
+                                FontSize="16"
+                                Cursor="Hand"
+                                Width="30" Height="30"
+                                Click="BtnClose_Click"/>
+                    </Grid>
+                </Border>
+
+                <Frame x:Name="MainFrame" 
+                       Grid.Row="1" 
+                       NavigationUIVisibility="Hidden"
+                       Margin="20"/>
+            </Grid>
+        </Grid>
+    </Border>
 </Window>

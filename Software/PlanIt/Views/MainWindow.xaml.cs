@@ -1,27 +1,109 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using EntitiesLayer;
+using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        public static Organizator CurrentUser { get; set; }
+
+        public MainWindow(Organizator user)
         {
             InitializeComponent();
+            CurrentUser = user;
+            UpdateLanguage();
+        }
+
+        private void BtnHome_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveButton(btnHome);
+        }
+
+        private void BtnArhiva_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveButton(btnArhiva);
+        }
+
+        private void BtnStatistika_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveButton(btnStatistika);
+        }
+
+        private void SetActiveButton(Button activeButton)
+        {
+            btnHome.Style = (Style)FindResource("MenuButton");
+            btnArhiva.Style = (Style)FindResource("MenuButton");
+            btnStatistika.Style = (Style)FindResource("MenuButton");
+
+            activeButton.Style = (Style)FindResource("ActiveMenuButton");
+        }
+
+        private void BtnLogout_Click(object sender, RoutedEventArgs e)
+        {
+            CurrentUser = null;
+            LoginWindow loginWindow = new LoginWindow();
+            loginWindow.Show();
+            this.Close();
+        }
+
+        private void BtnClose_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+
+        private void TxtHR_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (LanguageManager.CurrentLanguage == "HR") return;
+
+            LanguageManager.SetLanguage("HR");
+            UpdateLanguageUI();
+            UpdateLanguage();
+        }
+
+        private void TxtEN_Click(object sender, MouseButtonEventArgs e)
+        {
+            if (LanguageManager.CurrentLanguage == "EN") return;
+
+            LanguageManager.SetLanguage("EN");
+            UpdateLanguageUI();
+            UpdateLanguage();
+        }
+
+        private void UpdateLanguageUI()
+        {
+            if (LanguageManager.CurrentLanguage == "HR")
+            {
+                txtHR.FontSize = 14;
+                txtHR.FontWeight = FontWeights.Bold;
+                txtHR.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF4081"));
+
+                txtEN.FontSize = 12;
+                txtEN.FontWeight = FontWeights.Normal;
+                txtEN.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#888888"));
+            }
+            else
+            {
+                txtEN.FontSize = 14;
+                txtEN.FontWeight = FontWeights.Bold;
+                txtEN.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF4081"));
+
+                txtHR.FontSize = 12;
+                txtHR.FontWeight = FontWeights.Normal;
+                txtHR.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#888888"));
+            }
+        }
+
+        private void UpdateLanguage()
+        {
+            txtWelcome.Text = $"{LanguageManager.GetString("Welcome")}, {CurrentUser.Korisnicko_ime}!";
+            btnHome.Content = LanguageManager.GetString("Home");
+            btnArhiva.Content = LanguageManager.GetString("EventArchive");
+            btnStatistika.Content = LanguageManager.GetString("EventStatistics");
+            btnLogout.Content = LanguageManager.GetString("Logout");
         }
     }
 }

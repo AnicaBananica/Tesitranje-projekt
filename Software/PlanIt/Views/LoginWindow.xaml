@@ -3,7 +3,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
         mc:Ignorable="d"
         Title="PlanIt - Prijava" 
         Height="600" Width="900"
@@ -13,28 +12,112 @@
         AllowsTransparency="True"
         Background="Transparent">
 
-    <Border CornerRadius="10" Background="White">
+    <Window.Resources>
+        <Style x:Key="PinkButton" TargetType="Button">
+            <Setter Property="Background" Value="#FF4081"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="22"
+                                Padding="20,10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E91E63"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="InputTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="InputPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="EyeButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="45"/>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="10" Background="White" 
+            BorderBrush="#E0E0E0" BorderThickness="1">
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="1*"/>
                 <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
 
+            <!-- Left Panel - Logo -->
             <Border Grid.Column="0" Background="#F5F5F5" CornerRadius="10,0,0,10">
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                     <Border Background="#3C3C3C" CornerRadius="15" Width="80" Height="80" Margin="0,0,0,20">
-                        <materialDesign:PackIcon Kind="CalendarCheck" 
-                                                  Width="50" Height="50" 
-                                                  Foreground="#FF4081"
-                                                  HorizontalAlignment="Center"
-                                                  VerticalAlignment="Center"/>
+                        <TextBlock Text="📅" 
+                                   FontSize="40"
+                                   Foreground="#FF4081"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock Text="PlanIt" 
                                FontSize="32" 
                                FontWeight="Bold" 
                                Foreground="#3C3C3C"
                                HorizontalAlignment="Center"/>
-                    <TextBlock Text="Planiraj svoje događaje na jednom mjestu" 
+                    <TextBlock x:Name="txtSlogan"
+                               Text="Planiraj svoje događaje na jednom mjestu" 
                                FontSize="12" 
                                Foreground="#888888"
                                HorizontalAlignment="Center"
@@ -47,14 +130,19 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <Button Grid.Row="0" 
-                        HorizontalAlignment="Right" 
-                        Style="{StaticResource MaterialDesignFlatButton}"
-                        Click="CloseButton_Click">
-                    <materialDesign:PackIcon Kind="Close"/>
-                </Button>
+                        Content="✕"
+                        Width="30" Height="30"
+                        HorizontalAlignment="Right"
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Foreground="#888888"
+                        FontSize="16"
+                        Cursor="Hand"
+                        Click="CloseButton_Click"/>
 
                 <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,20,0,30">
                     <TextBlock x:Name="LoginTab" 
@@ -74,80 +162,120 @@
                 </StackPanel>
 
                 <StackPanel x:Name="LoginForm" Grid.Row="2" Visibility="Visible">
-                    <TextBlock Text="Korisničko ime:" 
+                    <TextBlock x:Name="lblLoginUsername"
+                               Text="Korisničko ime:" 
                                FontSize="14" 
                                Foreground="#3C3C3C"
-                               Margin="0,0,0,5"/>
+                               Margin="0,0,0,8"/>
                     <TextBox x:Name="txtLoginUsername"
-                             materialDesign:HintAssist.Hint="Unesi korisničko ime"
-                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Style="{StaticResource InputTextBox}"
+                             KeyDown="LoginForm_KeyDown"
                              Margin="0,0,0,20"/>
 
-                    <TextBlock Text="Lozinka:" 
+                    <TextBlock x:Name="lblLoginPassword"
+                               Text="Lozinka:" 
                                FontSize="14" 
                                Foreground="#3C3C3C"
-                               Margin="0,0,0,5"/>
-                    <PasswordBox x:Name="txtLoginPassword"
-                                 materialDesign:HintAssist.Hint="Unesi lozinku"
-                                 Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
-                                 Margin="0,0,0,30"/>
+                               Margin="0,0,0,8"/>
 
-                    <Button Content="Prijava"
-                            Background="#FF4081"
-                            Foreground="White"
-                            FontSize="16"
-                            Height="45"
-                            Click="LoginButton_Click"
-                            Style="{StaticResource MaterialDesignRaisedButton}"/>
+                    <Grid Margin="0,0,0,30">
+                        <PasswordBox x:Name="txtLoginPassword"
+                                     Style="{StaticResource InputPasswordBox}"
+                                     KeyDown="LoginForm_KeyDown"/>
+                        <TextBox x:Name="txtLoginPasswordVisible"
+                                 Style="{StaticResource InputTextBox}"
+                                 Visibility="Collapsed"
+                                 KeyDown="LoginForm_KeyDown"/>
+                        <Button Style="{StaticResource EyeButton}"
+                                HorizontalAlignment="Right"
+                                Click="ToggleLoginPassword_Click">
+                            <TextBlock x:Name="txtLoginEye" Text="👁" FontSize="16"/>
+                        </Button>
+                    </Grid>
+
+                    <Button x:Name="btnLogin"
+                            Content="Prijava"
+                            Style="{StaticResource PinkButton}"
+                            Click="LoginButton_Click"/>
 
                     <TextBlock x:Name="txtLoginError"
-                               Foreground="Red"
+                               Foreground="#F44336"
                                TextWrapping="Wrap"
                                Margin="0,15,0,0"
                                Visibility="Collapsed"/>
                 </StackPanel>
 
                 <StackPanel x:Name="RegisterForm" Grid.Row="2" Visibility="Collapsed">
-                    <TextBlock Text="Email:" 
+                    <TextBlock x:Name="lblRegisterEmail"
+                               Text="Email:" 
                                FontSize="14" 
                                Foreground="#3C3C3C"
-                               Margin="0,0,0,5"/>
+                               Margin="0,0,0,8"/>
                     <TextBox x:Name="txtRegisterEmail"
-                             materialDesign:HintAssist.Hint="Unesi svoj email"
-                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Style="{StaticResource InputTextBox}"
+                             KeyDown="RegisterForm_KeyDown"
                              Margin="0,0,0,15"/>
 
-                    <TextBlock Text="Korisničko ime:" 
+                    <TextBlock x:Name="lblRegisterUsername"
+                               Text="Korisničko ime:" 
                                FontSize="14" 
                                Foreground="#3C3C3C"
-                               Margin="0,0,0,5"/>
+                               Margin="0,0,0,8"/>
                     <TextBox x:Name="txtRegisterUsername"
-                             materialDesign:HintAssist.Hint="Unesi korisničko ime"
-                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                             Style="{StaticResource InputTextBox}"
+                             KeyDown="RegisterForm_KeyDown"
                              Margin="0,0,0,15"/>
 
-                    <TextBlock Text="Lozinka:" 
+                    <TextBlock x:Name="lblRegisterPassword"
+                               Text="Lozinka:" 
                                FontSize="14" 
                                Foreground="#3C3C3C"
-                               Margin="0,0,0,5"/>
-                    <PasswordBox x:Name="txtRegisterPassword"
-                                 materialDesign:HintAssist.Hint="Unesi lozinku"
-                                 Style="{StaticResource MaterialDesignOutlinedPasswordBox}"
-                                 Margin="0,0,0,25"/>
+                               Margin="0,0,0,8"/>
 
-                    <Button Content="Registracija"
-                            Background="#FF4081"
-                            Foreground="White"
-                            FontSize="16"
-                            Height="45"
-                            Click="RegisterButton_Click"
-                            Style="{StaticResource MaterialDesignRaisedButton}"/>
+                    <Grid Margin="0,0,0,25">
+                        <PasswordBox x:Name="txtRegisterPassword"
+                                     Style="{StaticResource InputPasswordBox}"
+                                     KeyDown="RegisterForm_KeyDown"/>
+                        <TextBox x:Name="txtRegisterPasswordVisible"
+                                 Style="{StaticResource InputTextBox}"
+                                 Visibility="Collapsed"
+                                 KeyDown="RegisterForm_KeyDown"/>
+                        <Button Style="{StaticResource EyeButton}"
+                                HorizontalAlignment="Right"
+                                Click="ToggleRegisterPassword_Click">
+                            <TextBlock x:Name="txtRegisterEye" Text="👁" FontSize="16"/>
+                        </Button>
+                    </Grid>
+
+                    <Button x:Name="btnRegister"
+                            Content="Registracija"
+                            Style="{StaticResource PinkButton}"
+                            Click="RegisterButton_Click"/>
 
                     <TextBlock x:Name="txtRegisterError"
-                               Foreground="Red"
+                               Foreground="#F44336"
                                TextWrapping="Wrap"
                                Margin="0,15,0,0"
                                Visibility="Collapsed"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                    <TextBlock x:Name="txtHR" 
+                               Text="HR" 
+                               FontSize="14" 
+                               FontWeight="Bold"
+                               Foreground="#FF4081"
+                               Cursor="Hand"
+                               MouseLeftButtonDown="TxtHR_Click"/>
+                    <TextBlock Text=" / " 
+                               FontSize="14" 
+                               Foreground="#888888"/>
+                    <TextBlock x:Name="txtEN" 
+                               Text="EN" 
+                               FontSize="12"
+                               Foreground="#888888"
+                               Cursor="Hand"
+                               MouseLeftButtonDown="TxtEN_Click"/>
                 </StackPanel>
             </Grid>
         </Grid>
