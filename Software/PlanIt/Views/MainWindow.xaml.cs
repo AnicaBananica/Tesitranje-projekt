@@ -16,6 +16,7 @@ namespace PlanIt.Views
             InitializeComponent();
             CurrentUser = user;
             UpdateLanguage();
+            UpdateLanguageUI();
             MainFrame.Navigate(new EventsPage());
         }
 
@@ -87,6 +88,13 @@ namespace PlanIt.Views
             else if (MainFrame.Content is ArchivePage)
             {
                 MainFrame.Navigate(new ArchivePage());
+            }
+            else if (MainFrame.Content is EventDetailsPage edp)
+            {
+                // Refresh EventDetailsPage would need to pass the event again
+                // For now, just go back to home
+                MainFrame.Navigate(new EventsPage());
+                SetActiveButton(btnHome);
             }
         }
 

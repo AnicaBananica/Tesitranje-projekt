@@ -135,14 +135,14 @@
 
                 <Button Grid.Row="0" 
                         Content="✕"
-                        Width="30" Height="30"
-                        HorizontalAlignment="Right"
+                        Width="51" Height="35"
+                        HorizontalAlignment="Left"
                         Background="Transparent"
                         BorderThickness="0"
                         Foreground="#888888"
                         FontSize="16"
                         Cursor="Hand"
-                        Click="CloseButton_Click"/>
+                        Click="CloseButton_Click" Margin="318,0,0,0"/>
 
                 <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,20,0,30">
                     <TextBlock x:Name="LoginTab" 

@@ -22,7 +22,7 @@ namespace PlanIt.Views
             UpdateLanguage();
         }
 
-        private void LoadData()
+        public void LoadData()
         {
             var list = _dogadajServices.GetPastDogadjajiByOrganizer(MainWindow.CurrentUser.Organizator_id);
 
@@ -41,16 +41,70 @@ namespace PlanIt.Views
 
         private void UpdateLanguage()
         {
-            txtTitle.Text = LanguageManager.GetString("MyEvents");
-            txtNoEvents.Text = LanguageManager.CurrentLanguage == "HR" ? "Nema arhiviranih događaja" : "No archived events";
+            txtTitle.Text = LanguageManager.GetString("ArchivedEvents");
+            txtNoEvents.Text = LanguageManager.GetString("NoArchivedEvents");
         }
 
         private void EventCard_Click(object sender, MouseButtonEventArgs e)
         {
-            var selectedEvent = (sender as Border)?.DataContext as Dogadaj;
+            var border = sender as Border;
+            var grid = border?.Parent as Grid;
+            var outerBorder = grid?.Parent as Border;
+            var selectedEvent = outerBorder?.DataContext as Dogadaj;
+
+            if (selectedEvent == null)
+            {
+                selectedEvent = (sender as FrameworkElement)?.DataContext as Dogadaj;
+            }
+
             if (selectedEvent != null)
             {
                 NavigationService.Navigate(new AddReflectionPage(selectedEvent));
+            }
+        }
+
+        private void DeleteEvent_Click(object sender, MouseButtonEventArgs e)
+        {
+            e.Handled = true;
+
+            var border = sender as Border;
+            var grid = border?.Parent as StackPanel;
+            var parentGrid = grid?.Parent as Grid;
+            var selectedEvent = parentGrid?.DataContext as Dogadaj;
+
+            if (selectedEvent == null)
+            {
+                selectedEvent = (sender as FrameworkElement)?.DataContext as Dogadaj;
+            }
+
+            if (selectedEvent != null)
+            {
+                var result = MessageBox.Show(
+                    LanguageManager.GetString("ConfirmDelete"),
+                    LanguageManager.GetString("Confirm"),
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    if (_dogadajServices.RemoveDogadaj(selectedEvent))
+                    {
+                        MessageBox.Show(
+                            LanguageManager.GetString("EventDeleted"),
+                            "Info",
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Information);
+                        LoadData();
+                    }
+                    else
+                    {
+                        MessageBox.Show(
+                            LanguageManager.GetString("Error"),
+                            LanguageManager.GetString("Error"),
+                            MessageBoxButton.OK,
+                            MessageBoxImage.Error);
+                    }
+                }
             }
         }
     }

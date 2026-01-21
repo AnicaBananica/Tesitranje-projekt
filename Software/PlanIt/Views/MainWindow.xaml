@@ -141,18 +141,18 @@
                                    FontSize="16"
                                    Foreground="#3C3C3C"
                                    VerticalAlignment="Center"/>
-                        
-                        
-                        
+
+
+
                         <Button Content="✕" 
-                                HorizontalAlignment="Right"
+                                HorizontalAlignment="Left"
                                 Background="Transparent"
                                 BorderThickness="0"
                                 Foreground="#888888"
                                 FontSize="16"
                                 Cursor="Hand"
-                                Width="30" Height="30"
-                                Click="BtnClose_Click"/>
+                                Width="53" Height="30"
+                                Click="BtnClose_Click" Margin="785,0,0,0"/>
                     </Grid>
                 </Border>
 
