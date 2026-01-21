@@ -53,7 +53,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
     <Compile Include="Dogadaj.cs" />
     <Compile Include="Fotografije.cs" />
     <Compile Include="Organizator.cs" />
