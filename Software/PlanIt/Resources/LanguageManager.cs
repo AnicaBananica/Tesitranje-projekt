@@ -35,12 +35,10 @@ namespace PlanIt.Resources
                     { "UsernameRequired", "Korisničko ime je obavezno!" },
                     { "RegistrationError", "Greška prilikom registracije!" },
                     { "Slogan", "Planiraj svoje događaje na jednom mjestu" },
-
                     { "MyEvents", "Moji događaji" },
                     { "NoEvents", "Nema kreiranih događaja" },
                     { "Search", "Pretraži..." },
                     { "NewEvent", "+ Novi događaj" },
-
                     { "CreateNewEvent", "Kreiraj novi događaj" },
                     { "EventName", "Naziv događaja" },
                     { "EnterEventName", "Unesi naziv" },
@@ -55,14 +53,12 @@ namespace PlanIt.Resources
                     { "Save", "Spremi" },
                     { "Delete", "Obriši" },
                     { "Edit", "Uredi" },
-
                     { "CategoryBirthday", "Rođendan" },
                     { "CategoryParty", "Party" },
                     { "CategoryMeeting", "Sastanak" },
                     { "CategoryTrip", "Putovanje" },
                     { "CategorySport", "Sport" },
                     { "CategoryOther", "Ostalo" },
-
                     { "EventDetails", "Detalji događaja" },
                     { "Back", "← Natrag" },
                     { "SaveChanges", "Spremi promjene" },
@@ -74,7 +70,6 @@ namespace PlanIt.Resources
                     { "Error", "Greška" },
                     { "EnterName", "Molimo unesite naziv." },
                     { "SaveError", "Greška prilikom spremanja." },
-
                     { "ArchivedEvents", "Arhivirani događaji" },
                     { "AddReflectionAndPhoto", "Dodaj osvrt i fotografiju" },
                     { "AddReflection", "Dodaj osvrt..." },
@@ -85,9 +80,8 @@ namespace PlanIt.Resources
                     { "ReflectionSaved", "Osvrt uspješno spremljen!" },
                     { "SelectPhoto", "Odaberi fotografiju" },
                     { "PhotoAdded", "Fotografija uspješno dodana!" },
-
                     { "Overview", "Pregled" },
-                    { "ToDo", "To-Do" },
+                    { "ToDo", "To - Do" },
                     { "Tasks", "Dodaj zaduženja" },
                     { "GeneratePDF", "Generiraj PDF" },
                     { "SendEmail", "Pošalji E-mail" },
@@ -96,6 +90,9 @@ namespace PlanIt.Resources
                     { "Created", "Kreiran" },
                     { "Held", "Održan" },
                     { "Cancelled", "Otkazan" },
+                    { "DateAndTime", "Datum i vrijeme" },
+                    { "RemovePhoto", "Ukloni fotografiju" },
+                    { "ConfirmRemovePhoto", "Jeste li sigurni da želite ukloniti ovu fotografiju?" },
                     { "NoArchivedEvents", "Nema arhiviranih događaja" }
                 }
             },
@@ -126,12 +123,10 @@ namespace PlanIt.Resources
                     { "UsernameRequired", "Username is required!" },
                     { "RegistrationError", "Registration error!" },
                     { "Slogan", "Plan your events in one place" },
-
                     { "MyEvents", "My Events" },
                     { "NoEvents", "No events created" },
                     { "Search", "Search..." },
                     { "NewEvent", "+ New Event" },
-
                     { "CreateNewEvent", "Create new event" },
                     { "EventName", "Event name" },
                     { "EnterEventName", "Enter name" },
@@ -146,14 +141,12 @@ namespace PlanIt.Resources
                     { "Save", "Save" },
                     { "Delete", "Delete" },
                     { "Edit", "Edit" },
-
                     { "CategoryBirthday", "Birthday" },
                     { "CategoryParty", "Party" },
                     { "CategoryMeeting", "Meeting" },
                     { "CategoryTrip", "Trip" },
                     { "CategorySport", "Sport" },
                     { "CategoryOther", "Other" },
-
                     { "EventDetails", "Event Details" },
                     { "Back", "← Back" },
                     { "SaveChanges", "Save changes" },
@@ -165,7 +158,6 @@ namespace PlanIt.Resources
                     { "Error", "Error" },
                     { "EnterName", "Please enter a name." },
                     { "SaveError", "Error while saving." },
-
                     { "ArchivedEvents", "Archived Events" },
                     { "AddReflectionAndPhoto", "Add reflection and photo" },
                     { "AddReflection", "Add reflection..." },
@@ -176,9 +168,8 @@ namespace PlanIt.Resources
                     { "ReflectionSaved", "Reflection saved successfully!" },
                     { "SelectPhoto", "Select photo" },
                     { "PhotoAdded", "Photo added successfully!" },
-
                     { "Overview", "Overview" },
-                    { "ToDo", "To-Do" },
+                    { "ToDo", "To - Do" },
                     { "Tasks", "Add tasks" },
                     { "GeneratePDF", "Generate PDF" },
                     { "SendEmail", "Send E-mail" },
@@ -187,6 +178,9 @@ namespace PlanIt.Resources
                     { "Created", "Created" },
                     { "Held", "Held" },
                     { "Cancelled", "Cancelled" },
+                    { "DateAndTime", "Date and time" },
+                    { "RemovePhoto", "Remove photo" },
+                    { "ConfirmRemovePhoto", "Are you sure you want to remove this photo?" },
                     { "NoArchivedEvents", "No archived events" }
                 }
             }

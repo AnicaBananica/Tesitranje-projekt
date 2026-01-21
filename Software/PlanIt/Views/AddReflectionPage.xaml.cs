@@ -19,6 +19,8 @@ namespace PlanIt.Views
         private OsvrtService _osvrtService;
         private FotografijeService _fotografijeService;
         private List<string> _newPhotoPaths = new List<string>();
+        private List<int> _photosToDelete = new List<int>();
+        private List<Fotografije> _existingPhotos = new List<Fotografije>();
 
         public AddReflectionPage(Dogadaj dogadaj)
         {
@@ -35,6 +37,7 @@ namespace PlanIt.Views
         {
             UpdateLanguage();
             LoadExistingData();
+            RefreshPhotosUI();
         }
 
         private void LoadExistingData()
@@ -46,11 +49,56 @@ namespace PlanIt.Views
                 txtPlaceholder.Visibility = Visibility.Collapsed;
             }
 
-            var existingPhotos = _fotografijeService.GetByDogadajId(_currentDogadaj.Dogadaj_id);
-            foreach (var photo in existingPhotos)
+            _existingPhotos = _fotografijeService.GetByDogadajId(_currentDogadaj.Dogadaj_id);
+        }
+
+        private void RefreshPhotosUI()
+        {
+            photosPanel.Children.Clear();
+
+            foreach (var photo in _existingPhotos)
             {
-                AddPhotoToUI(photo.URL, false);
+                if (!_photosToDelete.Contains(photo.Foto_id))
+                {
+                    AddPhotoToUI(photo.URL, photo.Foto_id, false);
+                }
             }
+
+            foreach (var photoPath in _newPhotoPaths)
+            {
+                AddPhotoToUI(photoPath, 0, true);
+            }
+
+            AddAddPhotoButton();
+        }
+
+        private void AddAddPhotoButton()
+        {
+            var addBorder = new Border
+            {
+                Width = 120,
+                Height = 120,
+                CornerRadius = new CornerRadius(12),
+                Background = new SolidColorBrush(Color.FromRgb(248, 248, 248)),
+                BorderBrush = new SolidColorBrush(Color.FromRgb(232, 232, 232)),
+                BorderThickness = new Thickness(2),
+                Margin = new Thickness(0, 0, 15, 15),
+                Cursor = Cursors.Hand
+            };
+
+            var plusText = new TextBlock
+            {
+                Text = "+",
+                FontSize = 32,
+                Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF4081")),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            addBorder.Child = plusText;
+            addBorder.MouseLeftButtonUp += AddPhoto_Click;
+
+            photosPanel.Children.Add(addBorder);
         }
 
         private void UpdateLanguage()
@@ -82,24 +130,28 @@ namespace PlanIt.Views
                 foreach (string filename in openFileDialog.FileNames)
                 {
                     _newPhotoPaths.Add(filename);
-                    AddPhotoToUI(filename, true);
                 }
+                RefreshPhotosUI();
             }
         }
 
-        private void AddPhotoToUI(string imagePath, bool isNew)
+        private void AddPhotoToUI(string imagePath, int photoId, bool isNew)
         {
             try
             {
-                var border = new Border
+                var container = new Grid
                 {
                     Width = 120,
                     Height = 120,
+                    Margin = new Thickness(0, 0, 15, 15)
+                };
+
+                var border = new Border
+                {
                     CornerRadius = new CornerRadius(12),
                     Background = new SolidColorBrush(Color.FromRgb(248, 248, 248)),
                     BorderBrush = new SolidColorBrush(Color.FromRgb(232, 232, 232)),
                     BorderThickness = new Thickness(2),
-                    Margin = new Thickness(0, 0, 15, 15),
                     ClipToBounds = true
                 };
 
@@ -109,6 +161,7 @@ namespace PlanIt.Views
                     bitmap.BeginInit();
                     bitmap.UriSource = new Uri(imagePath, UriKind.Absolute);
                     bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.DecodePixelWidth = 200;
                     bitmap.EndInit();
 
                     var image = new Image
@@ -131,7 +184,25 @@ namespace PlanIt.Views
                     border.Child = textBlock;
                 }
 
-                photosPanel.Children.Insert(photosPanel.Children.Count, border);
+                container.Children.Add(border);
+
+                var removeButton = new Button
+                {
+                    Width = 24,
+                    Height = 24,
+                    HorizontalAlignment = HorizontalAlignment.Right,
+                    VerticalAlignment = VerticalAlignment.Top,
+                    Margin = new Thickness(0, 5, 5, 0),
+                    Cursor = Cursors.Hand,
+                    Tag = isNew ? imagePath : photoId.ToString()
+                };
+
+                removeButton.Style = (Style)FindResource("RemoveButton");
+                removeButton.Click += (s, args) => RemovePhoto_Click(s, args, isNew);
+
+                container.Children.Add(removeButton);
+
+                photosPanel.Children.Add(container);
             }
             catch (Exception ex)
             {
@@ -139,13 +210,47 @@ namespace PlanIt.Views
             }
         }
 
+        private void RemovePhoto_Click(object sender, RoutedEventArgs e, bool isNew)
+        {
+            var result = MessageBox.Show(
+                LanguageManager.GetString("ConfirmRemovePhoto"),
+                LanguageManager.GetString("Confirm"),
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (result == MessageBoxResult.Yes)
+            {
+                var button = sender as Button;
+                if (button != null)
+                {
+                    if (isNew)
+                    {
+                        string path = button.Tag.ToString();
+                        _newPhotoPaths.Remove(path);
+                    }
+                    else
+                    {
+                        int photoId = int.Parse(button.Tag.ToString());
+                        _photosToDelete.Add(photoId);
+                    }
+                    RefreshPhotosUI();
+                }
+            }
+        }
+
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                if (!string.IsNullOrWhiteSpace(txtReflection.Text))
+                if (!string.IsNullOrWhiteSpace(txtReflection.Text) &&
+                    txtReflection.Text != LanguageManager.GetString("AddReflection"))
                 {
                     _osvrtService.AddOrUpdate(_currentDogadaj.Dogadaj_id, txtReflection.Text);
+                }
+
+                foreach (var photoId in _photosToDelete)
+                {
+                    _fotografijeService.DeletePhoto(photoId);
                 }
 
                 foreach (var photoPath in _newPhotoPaths)

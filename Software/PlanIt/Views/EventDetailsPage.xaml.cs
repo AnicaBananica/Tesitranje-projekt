@@ -54,12 +54,21 @@ namespace PlanIt.Views
             lblInfoTitle.Text = LanguageManager.GetString("EventInfo");
             lblNaziv.Text = LanguageManager.GetString("EventName");
             lblKategorija.Text = LanguageManager.GetString("Category");
-            lblDatumVrijeme.Text = $"{LanguageManager.GetString("Date")} {(LanguageManager.CurrentLanguage == "HR" ? "i vrijeme" : "and time")}";
+            lblDatumVrijeme.Text = LanguageManager.GetString("DateAndTime");
             lblStatus.Text = LanguageManager.GetString("Status");
             lblLokacija.Text = LanguageManager.GetString("Location");
 
             btnGeneratePDF.Content = LanguageManager.GetString("GeneratePDF");
             btnSendEmail.Content = LanguageManager.GetString("SendEmail");
+
+            if (_currentDogadaj.Datum < DateTime.Now)
+            {
+                txtStatusDisplay.Text = LanguageManager.GetString("Held");
+            }
+            else
+            {
+                txtStatusDisplay.Text = LanguageManager.GetString("Created");
+            }
         }
 
         private void SetActiveTab(TextBlock activeTab)
@@ -102,12 +111,12 @@ namespace PlanIt.Views
 
         private void BtnGeneratePDF_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("PDF funkcionalnost - implementira kolega", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("PDF funkcionalnost", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void BtnSendEmail_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Email funkcionalnost - implementira kolega", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Email funkcionalnost", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }
