@@ -34,15 +34,69 @@ namespace PlanIt.Resources
                     { "EmailRequired", "Email je obavezan!" },
                     { "UsernameRequired", "Korisničko ime je obavezno!" },
                     { "RegistrationError", "Greška prilikom registracije!" },
+                    { "Slogan", "Planiraj svoje događaje na jednom mjestu" },
+
                     { "MyEvents", "Moji događaji" },
                     { "NoEvents", "Nema kreiranih događaja" },
-                    { "AddReflection", "Dodaj osvrt i fotografiju" },
-                    { "AddReflectionPlaceholder", "Dodaj osvrt..." },
-                    { "Save", "Spremi" },
+                    { "Search", "Pretraži..." },
+                    { "NewEvent", "+ Novi događaj" },
+
+                    { "CreateNewEvent", "Kreiraj novi događaj" },
+                    { "EventName", "Naziv događaja" },
+                    { "EnterEventName", "Unesi naziv" },
+                    { "Date", "Datum" },
+                    { "Time", "Vrijeme" },
+                    { "Location", "Lokacija" },
+                    { "EnterLocation", "Unesi lokaciju" },
+                    { "Category", "Kategorija" },
+                    { "SelectCategory", "Odaberi" },
+                    { "CreateEvent", "Kreiraj događaj" },
                     { "Cancel", "Odustani" },
+                    { "Save", "Spremi" },
                     { "Delete", "Obriši" },
                     { "Edit", "Uredi" },
-                    {"Add event","Dodaj novi događaj" }
+
+                    { "CategoryBirthday", "Rođendan" },
+                    { "CategoryParty", "Party" },
+                    { "CategoryMeeting", "Sastanak" },
+                    { "CategoryTrip", "Putovanje" },
+                    { "CategorySport", "Sport" },
+                    { "CategoryOther", "Ostalo" },
+
+                    { "EventDetails", "Detalji događaja" },
+                    { "Back", "← Natrag" },
+                    { "SaveChanges", "Spremi promjene" },
+                    { "DeleteEvent", "🗑️ Obriši događaj" },
+                    { "ConfirmDelete", "Jeste li sigurni da želite obrisati ovaj događaj?" },
+                    { "Confirm", "Potvrda" },
+                    { "EventUpdated", "Događaj uspješno ažuriran!" },
+                    { "EventDeleted", "Događaj uspješno obrisan!" },
+                    { "Error", "Greška" },
+                    { "EnterName", "Molimo unesite naziv." },
+                    { "SaveError", "Greška prilikom spremanja." },
+
+                    { "ArchivedEvents", "Arhivirani događaji" },
+                    { "AddReflectionAndPhoto", "Dodaj osvrt i fotografiju" },
+                    { "AddReflection", "Dodaj osvrt..." },
+                    { "AddPhoto", "Dodaj fotografiju" },
+                    { "Photos", "Fotografije" },
+                    { "Reflection", "Osvrt" },
+                    { "SaveReflection", "Spremi osvrt" },
+                    { "ReflectionSaved", "Osvrt uspješno spremljen!" },
+                    { "SelectPhoto", "Odaberi fotografiju" },
+                    { "PhotoAdded", "Fotografija uspješno dodana!" },
+
+                    { "Overview", "Pregled" },
+                    { "ToDo", "To-Do" },
+                    { "Tasks", "Dodaj zaduženja" },
+                    { "GeneratePDF", "Generiraj PDF" },
+                    { "SendEmail", "Pošalji E-mail" },
+                    { "EventInfo", "Informacije događaja" },
+                    { "Status", "Status" },
+                    { "Created", "Kreiran" },
+                    { "Held", "Održan" },
+                    { "Cancelled", "Otkazan" },
+                    { "NoArchivedEvents", "Nema arhiviranih događaja" }
                 }
             },
             {
@@ -71,16 +125,69 @@ namespace PlanIt.Resources
                     { "EmailRequired", "Email is required!" },
                     { "UsernameRequired", "Username is required!" },
                     { "RegistrationError", "Registration error!" },
+                    { "Slogan", "Plan your events in one place" },
+
                     { "MyEvents", "My Events" },
                     { "NoEvents", "No events created" },
-                    { "AddReflection", "Add reflection and photo" },
-                    { "AddReflectionPlaceholder", "Add reflection..." },
-                    { "Save", "Save" },
+                    { "Search", "Search..." },
+                    { "NewEvent", "+ New Event" },
+
+                    { "CreateNewEvent", "Create new event" },
+                    { "EventName", "Event name" },
+                    { "EnterEventName", "Enter name" },
+                    { "Date", "Date" },
+                    { "Time", "Time" },
+                    { "Location", "Location" },
+                    { "EnterLocation", "Enter location" },
+                    { "Category", "Category" },
+                    { "SelectCategory", "Select" },
+                    { "CreateEvent", "Create event" },
                     { "Cancel", "Cancel" },
+                    { "Save", "Save" },
                     { "Delete", "Delete" },
                     { "Edit", "Edit" },
-                    {"Add event","Add new event" }
 
+                    { "CategoryBirthday", "Birthday" },
+                    { "CategoryParty", "Party" },
+                    { "CategoryMeeting", "Meeting" },
+                    { "CategoryTrip", "Trip" },
+                    { "CategorySport", "Sport" },
+                    { "CategoryOther", "Other" },
+
+                    { "EventDetails", "Event Details" },
+                    { "Back", "← Back" },
+                    { "SaveChanges", "Save changes" },
+                    { "DeleteEvent", "🗑️ Delete event" },
+                    { "ConfirmDelete", "Are you sure you want to delete this event?" },
+                    { "Confirm", "Confirm" },
+                    { "EventUpdated", "Event successfully updated!" },
+                    { "EventDeleted", "Event successfully deleted!" },
+                    { "Error", "Error" },
+                    { "EnterName", "Please enter a name." },
+                    { "SaveError", "Error while saving." },
+
+                    { "ArchivedEvents", "Archived Events" },
+                    { "AddReflectionAndPhoto", "Add reflection and photo" },
+                    { "AddReflection", "Add reflection..." },
+                    { "AddPhoto", "Add photo" },
+                    { "Photos", "Photos" },
+                    { "Reflection", "Reflection" },
+                    { "SaveReflection", "Save reflection" },
+                    { "ReflectionSaved", "Reflection saved successfully!" },
+                    { "SelectPhoto", "Select photo" },
+                    { "PhotoAdded", "Photo added successfully!" },
+
+                    { "Overview", "Overview" },
+                    { "ToDo", "To-Do" },
+                    { "Tasks", "Add tasks" },
+                    { "GeneratePDF", "Generate PDF" },
+                    { "SendEmail", "Send E-mail" },
+                    { "EventInfo", "Event Information" },
+                    { "Status", "Status" },
+                    { "Created", "Created" },
+                    { "Held", "Held" },
+                    { "Cancelled", "Cancelled" },
+                    { "NoArchivedEvents", "No archived events" }
                 }
             }
         };
@@ -101,6 +208,19 @@ namespace PlanIt.Resources
                 return _translations[CurrentLanguage][key];
             }
             return key;
+        }
+
+        public static List<string> GetCategories()
+        {
+            return new List<string>
+            {
+                GetString("CategoryBirthday"),
+                GetString("CategoryParty"),
+                GetString("CategoryMeeting"),
+                GetString("CategoryTrip"),
+                GetString("CategorySport"),
+                GetString("CategoryOther")
+            };
         }
     }
 }

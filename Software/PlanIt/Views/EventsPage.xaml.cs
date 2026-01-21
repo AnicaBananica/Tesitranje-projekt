@@ -1,45 +1,49 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using BusinessLogicLayer;
 using EntitiesLayer;
+using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
     public partial class EventsPage : Page
     {
-        private DogadajServices dogadajServices = new DogadajServices();
+        private DogadajServices _dogadajServices = new DogadajServices();
 
         public EventsPage()
         {
             InitializeComponent();
+        }
+
+        private void Page_Loaded(object sender, RoutedEventArgs e)
+        {
             LoadData();
+            UpdateLanguage();
         }
 
         public void LoadData()
         {
-            var list = dogadajServices.GetDogadajiByOrganizer(MainWindow.CurrentUser.Organizator_id);
-            icEvents.ItemsSource = list;
+            var list = _dogadajServices.GetFutureDogadjajiByOrganizer(MainWindow.CurrentUser.Organizator_id);
+
+            if (list == null || list.Count == 0)
+            {
+                icEvents.Visibility = Visibility.Collapsed;
+                txtNoEvents.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                icEvents.ItemsSource = list;
+                icEvents.Visibility = Visibility.Visible;
+                txtNoEvents.Visibility = Visibility.Collapsed;
+            }
         }
 
-        private void TxtSearch_TextChanged(object sender, TextChangedEventArgs e)
+        private void UpdateLanguage()
         {
-            string filter = txtSearch.Text.ToLower();
-            var list = dogadajServices.GetFutureDogadjajiByOrganizer(MainWindow.CurrentUser.Organizator_id);
-
-            icEvents.ItemsSource = list.Where(d => d.Naziv.ToLower().Contains(filter) ||
-                                                   d.Lokacija.ToLower().Contains(filter)).ToList();
+            txtTitle.Text = LanguageManager.GetString("MyEvents");
+            txtNoEvents.Text = LanguageManager.GetString("NoEvents");
         }
 
         private void BtnAddEvent_Click(object sender, RoutedEventArgs e)
@@ -51,18 +55,39 @@ namespace PlanIt.Views
             }
         }
 
-        private void EventCard_MouseLeftButtonUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void EventCard_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            var selectedEvent = (sender as Border).DataContext as Dogadaj;
+            if (e.OriginalSource is TextBlock tb && tb.Text == "🗑️")
+                return;
+
+            var selectedEvent = (sender as Border)?.DataContext as Dogadaj;
             if (selectedEvent != null)
             {
                 NavigationService.Navigate(new EventDetailsPage(selectedEvent));
             }
         }
 
-        private void Page_Loaded(object sender, RoutedEventArgs e)
+        private void DeleteEvent_Click(object sender, MouseButtonEventArgs e)
         {
-            LoadData();
+            e.Handled = true;
+
+            var selectedEvent = (sender as TextBlock)?.DataContext as Dogadaj;
+            if (selectedEvent != null)
+            {
+                var result = MessageBox.Show(
+                    LanguageManager.GetString("ConfirmDelete"),
+                    LanguageManager.GetString("Confirm"),
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    if (_dogadajServices.RemoveDogadaj(selectedEvent))
+                    {
+                        LoadData();
+                    }
+                }
+            }
         }
     }
 }

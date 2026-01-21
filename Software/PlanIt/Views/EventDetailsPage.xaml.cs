@@ -1,14 +1,17 @@
-﻿using BusinessLogicLayer;
-using EntitiesLayer;
-using System;
+﻿using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using BusinessLogicLayer;
+using EntitiesLayer;
+using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
     public partial class EventDetailsPage : Page
     {
-        private DogadajServices dogadajServices = new DogadajServices();
+        private DogadajServices _dogadajServices = new DogadajServices();
         private Dogadaj _currentDogadaj;
 
         public EventDetailsPage(Dogadaj dogadaj)
@@ -16,47 +19,95 @@ namespace PlanIt.Views
             InitializeComponent();
             _currentDogadaj = dogadaj;
             PopulateFields();
+            UpdateLanguage();
         }
 
         private void PopulateFields()
         {
-            txtNaziv.Text = _currentDogadaj.Naziv;
-            txtLokacija.Text = _currentDogadaj.Lokacija;
-            txtKategorija.Text = _currentDogadaj.Kategorija;
-            dpDatum.SelectedDate = _currentDogadaj.Datum;
-            txtVrijeme.Text = _currentDogadaj.Vrijeme.ToString("HH:mm");
-        }
+            txtEventName.Text = _currentDogadaj.Naziv;
+            txtDateTime.Text = $"{_currentDogadaj.Datum:MMM d, yyyy} • {_currentDogadaj.Vrijeme:HH:mm} h";
+            txtLocation.Text = _currentDogadaj.Lokacija;
 
-        private void BtnUpdate_Click(object sender, RoutedEventArgs e)
-        {
-            _currentDogadaj.Naziv = txtNaziv.Text;
-            _currentDogadaj.Lokacija = txtLokacija.Text;
-            _currentDogadaj.Kategorija = txtKategorija.Text;
-            _currentDogadaj.Datum = dpDatum.SelectedDate ?? DateTime.Now;
-            _currentDogadaj.Vrijeme = DateTime.Parse(txtVrijeme.Text);
+            txtNazivDisplay.Text = _currentDogadaj.Naziv;
+            txtKategorijaDisplay.Text = _currentDogadaj.Kategorija;
+            txtDatumVrijemeDisplay.Text = $"{_currentDogadaj.Datum:d.M.yyyy} u {_currentDogadaj.Vrijeme:HH:mm} h";
+            txtLokacijaDisplay.Text = _currentDogadaj.Lokacija;
 
-            if (dogadajServices.UpdateDogadaj(_currentDogadaj))
+            if (_currentDogadaj.Datum < DateTime.Now)
             {
-                MessageBox.Show("Događaj uspješno ažuriran!");
-                NavigationService.GoBack();
+                txtStatusDisplay.Text = LanguageManager.GetString("Held");
+                txtStatusDisplay.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2196F3"));
+                (txtStatusDisplay.Parent as Border).Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#E3F2FD"));
+            }
+            else
+            {
+                txtStatusDisplay.Text = LanguageManager.GetString("Created");
             }
         }
 
-        private void BtnDelete_Click(object sender, RoutedEventArgs e)
+        private void UpdateLanguage()
         {
-            var result = MessageBox.Show("Jeste li sigurni da želite obrisati ovaj događaj?", "Potvrda", MessageBoxButton.YesNo);
-            if (result == MessageBoxResult.Yes)
-            {
-                if (dogadajServices.RemoveDogadaj(_currentDogadaj))
-                {
-                    NavigationService.GoBack();
-                }
-            }
+            tabPregled.Text = LanguageManager.GetString("Overview");
+            tabToDo.Text = LanguageManager.GetString("ToDo");
+            tabZaduzenja.Text = LanguageManager.GetString("Tasks");
+
+            lblInfoTitle.Text = LanguageManager.GetString("EventInfo");
+            lblNaziv.Text = LanguageManager.GetString("EventName");
+            lblKategorija.Text = LanguageManager.GetString("Category");
+            lblDatumVrijeme.Text = $"{LanguageManager.GetString("Date")} {(LanguageManager.CurrentLanguage == "HR" ? "i vrijeme" : "and time")}";
+            lblStatus.Text = LanguageManager.GetString("Status");
+            lblLokacija.Text = LanguageManager.GetString("Location");
+
+            btnGeneratePDF.Content = LanguageManager.GetString("GeneratePDF");
+            btnSendEmail.Content = LanguageManager.GetString("SendEmail");
         }
 
-        private void BtnBack_Click(object sender, RoutedEventArgs e)
+        private void SetActiveTab(TextBlock activeTab)
+        {
+            tabPregled.Style = (Style)FindResource("TabTextBlock");
+            tabToDo.Style = (Style)FindResource("TabTextBlock");
+            tabZaduzenja.Style = (Style)FindResource("TabTextBlock");
+
+            activeTab.Style = (Style)FindResource("ActiveTabTextBlock");
+        }
+
+        private void TabPregled_Click(object sender, MouseButtonEventArgs e)
+        {
+            SetActiveTab(tabPregled);
+            panelPregled.Visibility = Visibility.Visible;
+            panelToDo.Visibility = Visibility.Collapsed;
+            panelZaduzenja.Visibility = Visibility.Collapsed;
+        }
+
+        private void TabToDo_Click(object sender, MouseButtonEventArgs e)
+        {
+            SetActiveTab(tabToDo);
+            panelPregled.Visibility = Visibility.Collapsed;
+            panelToDo.Visibility = Visibility.Visible;
+            panelZaduzenja.Visibility = Visibility.Collapsed;
+        }
+
+        private void TabZaduzenja_Click(object sender, MouseButtonEventArgs e)
+        {
+            SetActiveTab(tabZaduzenja);
+            panelPregled.Visibility = Visibility.Collapsed;
+            panelToDo.Visibility = Visibility.Collapsed;
+            panelZaduzenja.Visibility = Visibility.Visible;
+        }
+
+        private void BtnBack_Click(object sender, MouseButtonEventArgs e)
         {
             NavigationService.GoBack();
+        }
+
+        private void BtnGeneratePDF_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("PDF funkcionalnost - implementira kolega", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void BtnSendEmail_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Email funkcionalnost - implementira kolega", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

@@ -1,74 +1,225 @@
 ﻿<Page x:Class="PlanIt.Views.EventDetailsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Title="Detalji Događaja" Background="Transparent">
+      Title="Event Details" Background="Transparent">
 
-    <Grid Margin="20">
+    <Page.Resources>
+        <Style x:Key="TabTextBlock" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#888888"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,25,0"/>
+        </Style>
+
+        <Style x:Key="ActiveTabTextBlock" TargetType="TextBlock" BasedOn="{StaticResource TabTextBlock}">
+            <Setter Property="Foreground" Value="#FF4081"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="PinkButton" TargetType="Button">
+            <Setter Property="Background" Value="#FF4081"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="22">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E91E63"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="OutlineButton" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#3C3C3C"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="22">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F5F5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="10">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
-            <Button Content="← Natrag" Click="BtnBack_Click" Background="Transparent" BorderThickness="0" Foreground="#FF4081" FontWeight="Bold" Cursor="Hand"/>
-            <TextBlock Text=" Detalji Događaja" FontSize="22" FontWeight="Bold" Foreground="#3C3C3C" VerticalAlignment="Center"/>
+        <StackPanel Grid.Row="0" Margin="0,0,0,5">
+            <TextBlock x:Name="txtBack" 
+                       Text="←" 
+                       FontSize="20" 
+                       Foreground="#FF4081" 
+                       Cursor="Hand"
+                       MouseLeftButtonUp="BtnBack_Click"/>
         </StackPanel>
 
-        <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="25" BorderBrush="#F0F0F0" BorderThickness="1">
-            <StackPanel>
-                <TextBlock Text="Naziv događaja" Foreground="#888888" Margin="0,0,0,5"/>
-                <TextBox x:Name="txtNaziv" Height="40" Margin="0,0,0,15" VerticalContentAlignment="Center"/>
+        <StackPanel Grid.Row="1" Margin="0,10,0,15">
+            <TextBlock x:Name="txtEventName" 
+                       Text="Event Name" 
+                       FontSize="18" 
+                       FontWeight="SemiBold" 
+                       Foreground="#3C3C3C"/>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <TextBlock Text="📅" Foreground="#FF4081" Margin="0,0,5,0"/>
+                <TextBlock x:Name="txtDateTime" Foreground="#666666" FontSize="13"/>
+                <TextBlock Text="📍" Foreground="#FF4081" Margin="20,0,5,0"/>
+                <TextBlock x:Name="txtLocation" Foreground="#666666" FontSize="13"/>
+            </StackPanel>
+        </StackPanel>
 
-                <TextBlock Text="Lokacija" Foreground="#888888" Margin="0,0,0,5"/>
-                <TextBox x:Name="txtLokacija" Height="40" Margin="0,0,0,15" VerticalContentAlignment="Center"/>
-
-                <TextBlock Text="Kategorija" Foreground="#888888" Margin="0,0,0,5"/>
-                <TextBox x:Name="txtKategorija" Height="40" Margin="0,0,0,15" VerticalContentAlignment="Center"/>
-
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0" Margin="0,0,10,0">
-                        <TextBlock Text="Datum" Foreground="#888888" Margin="0,0,0,5"/>
-                        <DatePicker x:Name="dpDatum" Height="40"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
-                        <TextBlock Text="Vrijeme" Foreground="#888888" Margin="0,0,0,5"/>
-                        <TextBox x:Name="txtVrijeme" Height="40" VerticalContentAlignment="Center"/>
-                    </StackPanel>
-                </Grid>
+        <Border Grid.Row="2" BorderBrush="#E0E0E0" BorderThickness="0,0,0,1" Padding="0,0,0,10" Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="tabPregled" 
+                           Text="Pregled" 
+                           Style="{StaticResource ActiveTabTextBlock}"
+                           MouseLeftButtonUp="TabPregled_Click"/>
+                <TextBlock x:Name="tabToDo" 
+                           Text="To - Do" 
+                           Style="{StaticResource TabTextBlock}"
+                           MouseLeftButtonUp="TabToDo_Click"/>
+                <TextBlock x:Name="tabZaduzenja" 
+                           Text="Dodaj zaduženja" 
+                           Style="{StaticResource TabTextBlock}"
+                           MouseLeftButtonUp="TabZaduzenja_Click"/>
             </StackPanel>
         </Border>
 
-        <Grid Grid.Row="2" Margin="0,20,0,0">
-            <Button x:Name="btnObrisi" Content="🗑️ Obriši Događaj" HorizontalAlignment="Left" Background="#FFE0E0" Foreground="Red" BorderThickness="0" Padding="15,8" Click="BtnDelete_Click">
-                <Button.Resources>
-                    <Style TargetType="Border">
-                        <Setter Property="CornerRadius" Value="8"/>
-                    </Style>
-                </Button.Resources>
-            </Button>
+        <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Border x:Name="panelPregled" 
+                        Background="White" 
+                        CornerRadius="12" 
+                        BorderBrush="#F0F0F0" 
+                        BorderThickness="1"
+                        Padding="25"
+                        Visibility="Visible">
+                    <StackPanel>
+                        <TextBlock x:Name="lblInfoTitle" 
+                                   Text="Informacije događaja" 
+                                   FontSize="16" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#3C3C3C"
+                                   Margin="0,0,0,20"/>
 
-            <Button x:Name="btnSpremi" Content="Spremi promjene" HorizontalAlignment="Right" Width="150" Height="40" Click="BtnUpdate_Click">
-                <Button.Style>
-                    <Style TargetType="Button">
-                        <Setter Property="Background" Value="#FF4081"/>
-                        <Setter Property="Foreground" Value="White"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="Button">
-                                    <Border Background="{TemplateBinding Background}" CornerRadius="8">
-                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </Button.Style>
-            </Button>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,20">
+                                <TextBlock x:Name="lblNaziv" Text="Naziv događaja" Foreground="#888888" FontSize="12" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="txtNazivDisplay" Text="" Foreground="#3C3C3C" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,20">
+                                <TextBlock x:Name="lblKategorija" Text="Kategorija" Foreground="#888888" FontSize="12" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="txtKategorijaDisplay" Text="" Foreground="#3C3C3C" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,20">
+                                <TextBlock x:Name="lblDatumVrijeme" Text="Datum i vrijeme" Foreground="#888888" FontSize="12" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="txtDatumVrijemeDisplay" Text="" Foreground="#3C3C3C" FontSize="14"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,20">
+                                <TextBlock x:Name="lblStatus" Text="Status" Foreground="#888888" FontSize="12" Margin="0,0,0,5"/>
+                                <Border Background="#E8F5E9" CornerRadius="10" Padding="10,4" HorizontalAlignment="Left">
+                                    <TextBlock x:Name="txtStatusDisplay" Text="Kreiran" Foreground="#4CAF50" FontSize="12"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+                                <TextBlock x:Name="lblLokacija" Text="Lokacija" Foreground="#888888" FontSize="12" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="txtLokacijaDisplay" Text="" Foreground="#3C3C3C" FontSize="14"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="panelToDo" 
+                        Background="White" 
+                        CornerRadius="12" 
+                        BorderBrush="#F0F0F0" 
+                        BorderThickness="1"
+                        Padding="25"
+                        Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="To-Do Lista" FontSize="16" FontWeight="SemiBold" Foreground="#3C3C3C" Margin="0,0,0,20"/>
+                        <TextBlock Text="(Implementira kolega)" Foreground="#888888"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="panelZaduzenja" 
+                        Background="White" 
+                        CornerRadius="12" 
+                        BorderBrush="#F0F0F0" 
+                        BorderThickness="1"
+                        Padding="25"
+                        Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Text="Zaduženja" FontSize="16" FontWeight="SemiBold" Foreground="#3C3C3C" Margin="0,0,0,20"/>
+                        <TextBlock Text="(Implementira kolega)" Foreground="#888888"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <Grid Grid.Row="4" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="btnGeneratePDF" 
+                    Grid.Column="0"
+                    Content="Generiraj PDF" 
+                    Style="{StaticResource PinkButton}"
+                    Click="BtnGeneratePDF_Click"/>
+
+            <Button x:Name="btnSendEmail" 
+                    Grid.Column="2"
+                    Content="Pošalji E-mail" 
+                    Style="{StaticResource OutlineButton}"
+                    Click="BtnSendEmail_Click"/>
         </Grid>
     </Grid>
 </Page>

@@ -28,6 +28,7 @@ namespace PlanIt.Views
         private void BtnArhiva_Click(object sender, RoutedEventArgs e)
         {
             SetActiveButton(btnArhiva);
+            MainFrame.Navigate(new ArchivePage());
         }
 
         private void BtnStatistika_Click(object sender, RoutedEventArgs e)
@@ -64,6 +65,7 @@ namespace PlanIt.Views
             LanguageManager.SetLanguage("HR");
             UpdateLanguageUI();
             UpdateLanguage();
+            RefreshCurrentPage();
         }
 
         private void TxtEN_Click(object sender, MouseButtonEventArgs e)
@@ -73,6 +75,19 @@ namespace PlanIt.Views
             LanguageManager.SetLanguage("EN");
             UpdateLanguageUI();
             UpdateLanguage();
+            RefreshCurrentPage();
+        }
+
+        private void RefreshCurrentPage()
+        {
+            if (MainFrame.Content is EventsPage)
+            {
+                MainFrame.Navigate(new EventsPage());
+            }
+            else if (MainFrame.Content is ArchivePage)
+            {
+                MainFrame.Navigate(new ArchivePage());
+            }
         }
 
         private void UpdateLanguageUI()
@@ -99,18 +114,13 @@ namespace PlanIt.Views
             }
         }
 
-        private void UpdateLanguage()
+        public void UpdateLanguage()
         {
             txtWelcome.Text = $"{LanguageManager.GetString("Welcome")}, {CurrentUser.Korisnicko_ime}!";
             btnHome.Content = LanguageManager.GetString("Home");
             btnArhiva.Content = LanguageManager.GetString("EventArchive");
             btnStatistika.Content = LanguageManager.GetString("EventStatistics");
             btnLogout.Content = LanguageManager.GetString("Logout");
-        }
-
-        private void btnAddEvent_Click(object sender, RoutedEventArgs e)
-        {
-
         }
     }
 }

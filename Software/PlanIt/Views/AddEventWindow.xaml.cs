@@ -1,7 +1,8 @@
-﻿using BusinessLogicLayer;
-using EntitiesLayer;
-using System;
+﻿using System;
 using System.Windows;
+using BusinessLogicLayer;
+using EntitiesLayer;
+using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
@@ -13,34 +14,60 @@ namespace PlanIt.Views
         {
             InitializeComponent();
             dpDatum.SelectedDate = DateTime.Now;
+            LoadCategories();
+            UpdateLanguage();
+        }
+
+        private void LoadCategories()
+        {
+            cmbKategorija.ItemsSource = LanguageManager.GetCategories();
+            cmbKategorija.SelectedIndex = 0;
+        }
+
+        private void UpdateLanguage()
+        {
+            txtWindowTitle.Text = LanguageManager.GetString("CreateNewEvent");
+            lblName.Text = LanguageManager.GetString("EventName");
+            lblDate.Text = LanguageManager.GetString("Date");
+            lblTime.Text = LanguageManager.GetString("Time");
+            lblLocation.Text = LanguageManager.GetString("Location");
+            lblCategory.Text = LanguageManager.GetString("Category");
+            btnCreate.Content = LanguageManager.GetString("CreateEvent");
+            btnCancel.Content = LanguageManager.GetString("Cancel");
         }
 
         private void BtnSpremi_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtNaziv.Text))
             {
-                MessageBox.Show("Molimo unesite naziv.");
+                MessageBox.Show(LanguageManager.GetString("EnterName"), LanguageManager.GetString("Error"), MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
+            }
+
+            TimeSpan vrijeme;
+            if (!TimeSpan.TryParse(txtVrijeme.Text, out vrijeme))
+            {
+                vrijeme = new TimeSpan(19, 0, 0);
             }
 
             var noviDogadaj = new Dogadaj
             {
                 Naziv = txtNaziv.Text,
                 Lokacija = txtLokacija.Text,
-                Kategorija = txtKategorija.Text,
+                Kategorija = cmbKategorija.SelectedItem?.ToString() ?? "",
                 Datum = dpDatum.SelectedDate ?? DateTime.Now,
-                Vrijeme = DateTime.Parse(txtVrijeme.Text), 
-                Organizator_id = MainWindow.CurrentUser.Organizator_id 
+                Vrijeme = DateTime.Today.Add(vrijeme),
+                Organizator_id = MainWindow.CurrentUser.Organizator_id
             };
 
             if (_services.AddDogadaj(noviDogadaj))
             {
-                this.DialogResult = true; 
+                this.DialogResult = true;
                 this.Close();
             }
             else
             {
-                MessageBox.Show("Greška prilikom spremanja.");
+                MessageBox.Show(LanguageManager.GetString("SaveError"), LanguageManager.GetString("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
