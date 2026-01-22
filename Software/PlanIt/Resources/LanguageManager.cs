@@ -100,6 +100,10 @@ namespace PlanIt.Resources
                     { "UpcomingEvents", "Nadolazeći događaji" },
                     { "Upcoming", "Nadolazeći" },
                     { "EventsByStatus", "Događaji po statusu" },
+                    { "PdfGenerated", "PDF uspješno generiran!" },
+                    { "PdfSavedTo", "Spremljeno u" },
+                    { "OpenFile", "Otvori datoteku" },
+                    { "PdfError", "Greška prilikom generiranja PDF-a" },
                 }
             },
             {
@@ -194,6 +198,10 @@ namespace PlanIt.Resources
                     { "UpcomingEvents", "Upcoming events" },
                     { "Upcoming", "Upcoming" },
                     { "EventsByStatus", "Events by status" },
+                    { "PdfGenerated", "PDF generated successfully!" },
+                    { "PdfSavedTo", "Saved to" },
+                    { "OpenFile", "Open file" },
+                    { "PdfError", "Error generating PDF" },
                 }
             }
         };

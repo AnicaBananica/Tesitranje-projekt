@@ -111,7 +111,37 @@ namespace PlanIt.Views
 
         private void BtnGeneratePDF_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("PDF funkcionalnost", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            try
+            {
+                var pdfService = new BussinesLayer.Services.PdfService();
+                string organizerName = MainWindow.CurrentUser.Korisnicko_ime;
+                string currentLanguage = LanguageManager.CurrentLanguage;
+
+                string filePath = pdfService.GenerateEventFlyer(_currentDogadaj, organizerName, currentLanguage);
+
+                var result = MessageBox.Show(
+                    $"{LanguageManager.GetString("PdfGenerated")}\n\n{LanguageManager.GetString("PdfSavedTo")}:\n{filePath}\n\n{LanguageManager.GetString("OpenFile")}?",
+                    "PDF",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Information);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                    {
+                        FileName = filePath,
+                        UseShellExecute = true
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"{LanguageManager.GetString("PdfError")}: {ex.Message}",
+                    LanguageManager.GetString("Error"),
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
         }
 
         private void BtnSendEmail_Click(object sender, RoutedEventArgs e)
