@@ -146,7 +146,9 @@ namespace PlanIt.Views
 
         private void BtnSendEmail_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Email funkcionalnost", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+            string organizerName = MainWindow.CurrentUser.Korisnicko_ime;
+            SendEmailWindow emailWindow = new SendEmailWindow(_currentDogadaj, organizerName);
+            emailWindow.ShowDialog();
         }
     }
 }

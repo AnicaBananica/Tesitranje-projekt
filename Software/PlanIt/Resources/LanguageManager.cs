@@ -104,6 +104,17 @@ namespace PlanIt.Resources
                     { "PdfSavedTo", "Spremljeno u" },
                     { "OpenFile", "Otvori datoteku" },
                     { "PdfError", "Greška prilikom generiranja PDF-a" },
+                    { "SendEmailTitle", "Pošalji pozivnicu" },
+                    { "Recipients", "Primatelji" },
+                    { "RecipientsPlaceholder", "Unesi email adrese (odvojene zarezom)" },
+                    { "EmailSubject", "Predmet" },
+                    { "EmailMessage", "Poruka" },
+                    { "Send", "Pošalji" },
+                    { "EmailSent", "Email uspješno poslan!" },
+                    { "EmailError", "Greška prilikom slanja emaila" },
+                    { "InvalidEmail", "Nevažeća email adresa" },
+                    { "NoRecipients", "Molimo unesite barem jednu email adresu" },
+                    { "Sending", "Slanje u tijeku..." },
                 }
             },
             {
@@ -202,6 +213,17 @@ namespace PlanIt.Resources
                     { "PdfSavedTo", "Saved to" },
                     { "OpenFile", "Open file" },
                     { "PdfError", "Error generating PDF" },
+                    { "SendEmailTitle", "Send Invitation" },
+                    { "Recipients", "Recipients" },
+                    { "RecipientsPlaceholder", "Enter email addresses (separated by comma)" },
+                    { "EmailSubject", "Subject" },
+                    { "EmailMessage", "Message" },
+                    { "Send", "Send" },
+                    { "EmailSent", "Email sent successfully!" },
+                    { "EmailError", "Error sending email" },
+                    { "InvalidEmail", "Invalid email address" },
+                    { "NoRecipients", "Please enter at least one email address" },
+                    { "Sending", "Sending..." },
                 }
             }
         };
