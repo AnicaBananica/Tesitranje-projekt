@@ -93,7 +93,13 @@ namespace PlanIt.Resources
                     { "DateAndTime", "Datum i vrijeme" },
                     { "RemovePhoto", "Ukloni fotografiju" },
                     { "ConfirmRemovePhoto", "Jeste li sigurni da želite ukloniti ovu fotografiju?" },
-                    { "NoArchivedEvents", "Nema arhiviranih događaja" }
+                    { "NoArchivedEvents", "Nema arhiviranih događaja" },
+                    { "Report", "Izvještaj" },
+                    { "CreatedEvents", "Kreirani događaji" },
+                    { "HeldEvents", "Održani događaji" },
+                    { "UpcomingEvents", "Nadolazeći događaji" },
+                    { "Upcoming", "Nadolazeći" },
+                    { "EventsByStatus", "Događaji po statusu" },
                 }
             },
             {
@@ -181,7 +187,13 @@ namespace PlanIt.Resources
                     { "DateAndTime", "Date and time" },
                     { "RemovePhoto", "Remove photo" },
                     { "ConfirmRemovePhoto", "Are you sure you want to remove this photo?" },
-                    { "NoArchivedEvents", "No archived events" }
+                    { "NoArchivedEvents", "No archived events" },
+                    { "Report", "Report" },
+                    { "CreatedEvents", "Created events" },
+                    { "HeldEvents", "Held events" },
+                    { "UpcomingEvents", "Upcoming events" },
+                    { "Upcoming", "Upcoming" },
+                    { "EventsByStatus", "Events by status" },
                 }
             }
         };

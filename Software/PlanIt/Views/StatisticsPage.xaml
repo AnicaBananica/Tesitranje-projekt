@@ -1,0 +1,171 @@
+﻿<Page x:Class="PlanIt.Views.StatisticsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Statistics" Background="Transparent" Loaded="Page_Loaded">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="txtTitle" 
+                   Grid.Row="0"
+                   Text="Izvještaj" 
+                   FontSize="22" 
+                   FontWeight="SemiBold" 
+                   Foreground="#3C3C3C"
+                   Margin="0,0,0,25"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,30">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" 
+                    Background="White" 
+                    CornerRadius="12" 
+                    Padding="20"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock x:Name="lblCreated" 
+                               Text="Kreirani događaji" 
+                               FontSize="13" 
+                               Foreground="#888888"/>
+                    <TextBlock x:Name="txtCreatedCount" 
+                               Text="0" 
+                               FontSize="32" 
+                               FontWeight="Bold" 
+                               Foreground="#3C3C3C"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2" 
+                    Background="White" 
+                    CornerRadius="12" 
+                    Padding="20"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock x:Name="lblHeld" 
+                               Text="Održani događaji" 
+                               FontSize="13" 
+                               Foreground="#888888"/>
+                    <TextBlock x:Name="txtHeldCount" 
+                               Text="0" 
+                               FontSize="32" 
+                               FontWeight="Bold" 
+                               Foreground="#3C3C3C"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="4" 
+                    Background="White" 
+                    CornerRadius="12" 
+                    Padding="20"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1">
+                <StackPanel>
+                    <TextBlock x:Name="lblUpcoming" 
+                               Text="Nadolazeći događaji" 
+                               FontSize="13" 
+                               Foreground="#888888"/>
+                    <TextBlock x:Name="txtUpcomingCount" 
+                               Text="0" 
+                               FontSize="32" 
+                               FontWeight="Bold" 
+                               Foreground="#3C3C3C"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2" 
+                Background="White" 
+                CornerRadius="12" 
+                Padding="25"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock x:Name="lblChartTitle" 
+                           Grid.Row="0"
+                           Text="Događaji po statusu" 
+                           FontSize="16" 
+                           FontWeight="SemiBold" 
+                           Foreground="#3C3C3C"
+                           Margin="0,0,0,20"/>
+
+                <Grid Grid.Row="1" x:Name="chartGrid" Margin="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Column="0" Grid.Row="0" Margin="20,0">
+                        <Border x:Name="barCreated"
+                                Background="#FF4081"
+                                CornerRadius="8,8,0,0"
+                                VerticalAlignment="Bottom"
+                                Height="100"/>
+                    </Grid>
+
+                    <Grid Grid.Column="1" Grid.Row="0" Margin="20,0">
+                        <Border x:Name="barHeld"
+                                Background="#FF6B9D"
+                                CornerRadius="8,8,0,0"
+                                VerticalAlignment="Bottom"
+                                Height="80"/>
+                    </Grid>
+
+                    <Grid Grid.Column="2" Grid.Row="0" Margin="20,0">
+                        <Border x:Name="barUpcoming"
+                                Background="#FFB0C8"
+                                CornerRadius="8,8,0,0"
+                                VerticalAlignment="Bottom"
+                                Height="60"/>
+                    </Grid>
+
+                    <TextBlock x:Name="lblBarCreated" 
+                               Grid.Column="0" Grid.Row="1" 
+                               Text="Kreirani" 
+                               HorizontalAlignment="Center"
+                               Foreground="#666666"
+                               FontSize="12"
+                               Margin="0,10,0,0"/>
+                    <TextBlock x:Name="lblBarHeld" 
+                               Grid.Column="1" Grid.Row="1" 
+                               Text="Održani" 
+                               HorizontalAlignment="Center"
+                               Foreground="#666666"
+                               FontSize="12"
+                               Margin="0,10,0,0"/>
+                    <TextBlock x:Name="lblBarUpcoming" 
+                               Grid.Column="2" Grid.Row="1" 
+                               Text="Nadolazeći" 
+                               HorizontalAlignment="Center"
+                               Foreground="#666666"
+                               FontSize="12"
+                               Margin="0,10,0,0"/>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

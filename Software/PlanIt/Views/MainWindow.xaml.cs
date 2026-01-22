@@ -35,6 +35,7 @@ namespace PlanIt.Views
         private void BtnStatistika_Click(object sender, RoutedEventArgs e)
         {
             SetActiveButton(btnStatistika);
+            MainFrame.Navigate(new StatisticsPage());
         }
 
         private void SetActiveButton(Button activeButton)
@@ -89,10 +90,12 @@ namespace PlanIt.Views
             {
                 MainFrame.Navigate(new ArchivePage());
             }
-            else if (MainFrame.Content is EventDetailsPage edp)
+            else if (MainFrame.Content is StatisticsPage)
             {
-                // Refresh EventDetailsPage would need to pass the event again
-                // For now, just go back to home
+                MainFrame.Navigate(new StatisticsPage());
+            }
+            else if (MainFrame.Content is EventDetailsPage)
+            {
                 MainFrame.Navigate(new EventsPage());
                 SetActiveButton(btnHome);
             }
