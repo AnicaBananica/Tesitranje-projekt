@@ -9,13 +9,19 @@ namespace PlanIt.Views
     public partial class AddEventWindow : Window
     {
         private DogadajServices _services = new DogadajServices();
+        private Dogadaj _existingDogadaj;
 
-        public AddEventWindow()
+        public AddEventWindow(Dogadaj dogadajToEdit = null)
         {
+            _existingDogadaj = dogadajToEdit;
             InitializeComponent();
             dpDatum.SelectedDate = DateTime.Now;
             LoadCategories();
             UpdateLanguage();
+            if(_existingDogadaj != null)
+            {
+                PopulateFields();
+            }
         }
 
         private void LoadCategories()
@@ -50,7 +56,9 @@ namespace PlanIt.Views
                 vrijeme = new TimeSpan(19, 0, 0);
             }
 
-            var noviDogadaj = new Dogadaj
+            if (_existingDogadaj == null)
+            {
+                var noviDogadaj = new Dogadaj
             {
                 Naziv = txtNaziv.Text,
                 Lokacija = txtLokacija.Text,
@@ -69,12 +77,46 @@ namespace PlanIt.Views
             {
                 MessageBox.Show(LanguageManager.GetString("SaveError"), LanguageManager.GetString("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             }
+            }
+            else
+            {
+                _existingDogadaj.Naziv = txtNaziv.Text;
+                _existingDogadaj.Lokacija = txtLokacija.Text;
+                _existingDogadaj.Kategorija = cmbKategorija.SelectedItem?.ToString() ?? "";
+                _existingDogadaj.Datum = dpDatum.SelectedDate ?? DateTime.Now;
+                _existingDogadaj.Vrijeme = DateTime.Today.Add(vrijeme);
+
+                if (_services.UpdateDogadaj(_existingDogadaj)) 
+                {
+                    this.DialogResult = true;
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show(LanguageManager.GetString("SaveError"), LanguageManager.GetString("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
 
         private void BtnCancel_Click(object sender, RoutedEventArgs e)
         {
             this.DialogResult = false;
             this.Close();
+        }
+
+        private void PopulateFields()
+        {
+            
+                txtNaziv.Text = _existingDogadaj.Naziv;
+                txtLokacija.Text = _existingDogadaj.Lokacija;
+                dpDatum.SelectedDate = _existingDogadaj.Datum;
+                txtVrijeme.Text = _existingDogadaj.Vrijeme.ToString("HH:mm");
+                cmbKategorija.SelectedItem = _existingDogadaj.Kategorija;
+
+                txtWindowTitle.Text = LanguageManager.GetString("EditEvent");
+                btnCreate.Content = LanguageManager.GetString("Save");
+            
+            
         }
     }
 }

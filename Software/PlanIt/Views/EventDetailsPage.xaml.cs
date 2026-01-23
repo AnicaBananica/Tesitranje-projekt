@@ -199,5 +199,17 @@ namespace PlanIt.Views
                 }
             }
         }
+        private void BtnEditEvent_Click(object sender, RoutedEventArgs e)
+        {
+            var editEventWindow = new AddEventWindow(_currentDogadaj);
+            editEventWindow.Owner = Window.GetWindow(this);
+
+            if (editEventWindow.ShowDialog() == true)
+            {
+                PopulateFields();
+            }
+        }
+
+        
     }
 }

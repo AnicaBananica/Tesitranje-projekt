@@ -126,12 +126,28 @@
                         Padding="25"
                         Visibility="Visible">
                     <StackPanel>
+                        <Grid Margin="0,0,0,20">
                         <TextBlock x:Name="lblInfoTitle" 
                                    Text="Informacije događaja" 
                                    FontSize="16" 
                                    FontWeight="SemiBold" 
                                    Foreground="#3C3C3C"
                                    Margin="0,0,0,20"/>
+
+                        <Button x:Name="btnEditEvent" 
+                            Click="BtnEditEvent_Click" 
+                            HorizontalAlignment="Right" 
+                            Background="Transparent" 
+                            BorderThickness="0" 
+                            Foreground="#FF4081" 
+                            FontWeight="SemiBold" 
+                            Cursor="Hand">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="✏️" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="txtEditEvent" Text="Uredi" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        </Grid>
 
                         <Grid>
                             <Grid.ColumnDefinitions>
