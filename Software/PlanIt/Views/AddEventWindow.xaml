@@ -131,22 +131,37 @@
 
             <Grid Grid.Row="2" Margin="0,25,0,0">
                 <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="15"/>
-                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <Button x:Name="btnCreate" 
-                        Grid.Column="0"
-                        Content="Kreiraj događaj" 
-                        Style="{StaticResource PinkButton}"
-                        Click="BtnSpremi_Click"/>
+                <Button x:Name="btnDeleteEvent" 
+            Grid.Column="0"
+            Click="BtnDeleteEvent_Click" 
+            Content="Obriši" 
+            Background="Transparent" 
+            Foreground="#FF5252" 
+            BorderThickness="0" 
+            FontWeight="Bold" 
+            Cursor="Hand"
+            VerticalAlignment="Center"
+            Visibility="Collapsed"/>
 
-                <Button x:Name="btnCancel" 
-                        Grid.Column="2"
-                        Content="Odustani" 
-                        Style="{StaticResource OutlineButton}"
-                        Click="BtnCancel_Click"/>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button x:Name="btnCancel" 
+                Content="Odustani" 
+                Style="{StaticResource OutlineButton}" 
+                Width="100"
+                Click="BtnCancel_Click"
+                Margin="0,0,10,0"/>
+
+                    <Button x:Name="btnCreate" 
+                Content="Kreiraj događaj" 
+                Style="{StaticResource PinkButton}" 
+                Width="130"
+                Click="BtnSpremi_Click"/>
+                </StackPanel>
             </Grid>
         </Grid>
     </Border>

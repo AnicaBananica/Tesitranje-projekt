@@ -206,7 +206,16 @@ namespace PlanIt.Views
 
             if (editEventWindow.ShowDialog() == true)
             {
-                PopulateFields();
+                var checkExists = _dogadajServices.GetDogadajById(_currentDogadaj.Dogadaj_id);
+
+                if (checkExists == null)
+                {
+                    NavigationService.GoBack();
+                }
+                else
+                {
+                    PopulateFields();
+                }
             }
         }
 

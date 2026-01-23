@@ -21,6 +21,8 @@ namespace PlanIt.Views
             if(_existingDogadaj != null)
             {
                 PopulateFields();
+                    btnDeleteEvent.Visibility = Visibility.Visible;
+                btnDeleteEvent.Content = LanguageManager.GetString("Delete");
             }
         }
 
@@ -117,6 +119,25 @@ namespace PlanIt.Views
                 btnCreate.Content = LanguageManager.GetString("Save");
             
             
+        }
+
+        private void BtnDeleteEvent_Click(object sender, RoutedEventArgs e)
+        {
+            var confirmMsg = LanguageManager.GetString("ConfirmDelete");
+            var confirmTitle = LanguageManager.GetString("Delete") ?? "Brisanje";
+
+            if (MessageBox.Show(confirmMsg, confirmTitle, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+            {
+                if (_services.RemoveDogadaj(_existingDogadaj))
+                {
+                    this.DialogResult = true;
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show(LanguageManager.GetString("DeleteError"), LanguageManager.GetString("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
     }
 }

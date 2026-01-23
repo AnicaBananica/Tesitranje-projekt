@@ -116,11 +116,14 @@ namespace PlanIt.Resources
                     { "NoRecipients", "Molimo unesite barem jednu email adresu" },
                     { "Sending", "Slanje u tijeku..." },
                     {"TodoTitle", "To-Do Lista"},
-{"AddTodo", "+ Novi Zadatak"},
-{"NoTasks", "Nema zadataka za ovaj događaj."},
-{"TaskName", "Naziv zadatka"},
-{"Deadline", "Rok"},
-{"StatusLabel", "Status"},
+                    {"AddTodo", "+ Novi Zadatak"},
+                    {"NoTasks", "Nema zadataka za ovaj događaj."},
+                    {"TaskName", "Naziv zadatka"},
+                    {"Deadline", "Rok"},
+                    {"StatusLabel", "Status"},
+                    {"EditEvent","Uredi događaj" },
+                    { "ConfirmDeleteTask", "Jeste li sigurni da želite obrisati ovaj zadatak?" },
+                { "DeleteError", "Greška pri brisanju." },
                 }
             },
             {
@@ -231,11 +234,15 @@ namespace PlanIt.Resources
                     { "NoRecipients", "Please enter at least one email address" },
                     { "Sending", "Sending..." },
                     {"TodoTitle", "To-Do List"},
-{"AddTodo", "+ New Task"},
-{"NoTasks", "No tasks for this event."},
-{"TaskName", "Task name"},
-{"Deadline", "Deadline"},
-{"StatusLabel", "Status"}
+                    {"AddTodo", "+ New Task"},
+                    {"NoTasks", "No tasks for this event."},
+                    {"TaskName", "Task name"},
+                    {"Deadline", "Deadline"},
+                    {"StatusLabel", "Status"},
+                    {"EditEvent","Edit event" },
+                    { "ConfirmDeleteTask", "Are you sure you want to delete this task?" },
+                    { "DeleteError", "Error while deleting." },
+
                 }
             }
         };
