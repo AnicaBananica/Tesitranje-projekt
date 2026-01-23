@@ -13,6 +13,7 @@ namespace PlanIt.Views
     {
         private DogadajServices _dogadajServices = new DogadajServices();
         private Dogadaj _currentDogadaj;
+        private TodoService _todoService= new TodoService();
 
         public EventDetailsPage(Dogadaj dogadaj)
         {
@@ -69,6 +70,9 @@ namespace PlanIt.Views
             {
                 txtStatusDisplay.Text = LanguageManager.GetString("Created");
             }
+            lblTodoTitle.Text = LanguageManager.GetString("TodoTitle");
+            btnAddTodo.Content = LanguageManager.GetString("AddTodo");
+            txtNoTasks.Text = LanguageManager.GetString("NoTasks");
         }
 
         private void SetActiveTab(TextBlock activeTab)
@@ -90,6 +94,7 @@ namespace PlanIt.Views
 
         private void TabToDo_Click(object sender, MouseButtonEventArgs e)
         {
+            LoadTodoData();
             SetActiveTab(tabToDo);
             panelPregled.Visibility = Visibility.Collapsed;
             panelToDo.Visibility = Visibility.Visible;
@@ -149,6 +154,50 @@ namespace PlanIt.Views
             string organizerName = MainWindow.CurrentUser.Korisnicko_ime;
             SendEmailWindow emailWindow = new SendEmailWindow(_currentDogadaj, organizerName);
             emailWindow.ShowDialog();
+        }
+
+
+        private void LoadTodoData()
+        {
+            var tasks = _todoService.GetTodosByDogadaj(_currentDogadaj.Dogadaj_id);
+            icTodoList.ItemsSource = tasks;
+            foreach (var t in tasks)
+            {
+                t.Status = LanguageManager.GetString(t.Status);
+            }
+
+            txtNoTasks.Visibility = tasks.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+    
+
+        private void BtnAddTodo_Click(object sender, RoutedEventArgs e)
+        {
+            var addWindow = new AddTodoWindow(_currentDogadaj.Dogadaj_id);
+
+            addWindow.Owner = Window.GetWindow(this);
+
+            if (addWindow.ShowDialog() == true)
+            {
+                LoadTodoData();
+            }
+        }
+
+        private void BtnEditTodo_Click(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            var selectedTodo = button?.DataContext as TODO_lista;
+
+            if (selectedTodo != null)
+            {
+                var editWindow = new AddTodoWindow(_currentDogadaj.Dogadaj_id, selectedTodo);
+                editWindow.Owner = Window.GetWindow(this);
+
+                if (editWindow.ShowDialog() == true)
+                {
+                    LoadTodoData();
+                }
+            }
         }
     }
 }

@@ -181,9 +181,98 @@
                         BorderThickness="1"
                         Padding="25"
                         Visibility="Collapsed">
-                    <StackPanel>
-                        <TextBlock Text="To-Do Lista" FontSize="16" FontWeight="SemiBold" Foreground="#3C3C3C" Margin="0,0,0,20"/>
-                        <TextBlock Text="(Implementira kolega)" Foreground="#888888"/>
+                    <StackPanel Margin="0,20,0,0">
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock x:Name="lblTodoTitle" 
+                   FontSize="18" 
+                   FontWeight="SemiBold" 
+                   Foreground="#3C3C3C" 
+                   VerticalAlignment="Center"/>
+
+                            <Button x:Name="btnAddTodo" 
+                Click="BtnAddTodo_Click" 
+                HorizontalAlignment="Right" 
+                Background="Transparent" 
+                Foreground="#FF4081" 
+                BorderThickness="0" 
+                FontWeight="Bold" 
+                Cursor="Hand"/>
+                        </Grid>
+
+                        <TextBlock x:Name="txtNoTasks" 
+               Foreground="#888888" 
+               FontStyle="Italic" 
+               Margin="0,0,0,10" 
+               Visibility="Collapsed"/>
+
+                        <ItemsControl x:Name="icTodoList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Click="BtnEditTodo_Click" 
+                        Margin="0,0,0,10" 
+                        HorizontalContentAlignment="Stretch" 
+                        Cursor="Hand">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Background" Value="Transparent"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border x:Name="border" 
+                                                Background="#FAFAFA" 
+                                                BorderBrush="#F0F0F0" 
+                                                BorderThickness="1" 
+                                                CornerRadius="8" 
+                                                Padding="15">
+                                                                <ContentPresenter />
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="border" Property="Background" Value="#F2F2F2"/>
+                                                                    <Setter TargetName="border" Property="BorderBrush" Value="#FF4081"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Button.Style>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <TextBlock Text="📌" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="16"/>
+
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Naziv}" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#3C3C3C" 
+                                       FontSize="14"/>
+
+                                                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                    <TextBlock Text="📅 " FontSize="10" Foreground="#888888" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Rok, StringFormat=\{0:dd.MM.yyyy\}}" 
+                                           FontSize="12" 
+                                           Foreground="#888888"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <Border Grid.Column="2" Padding="10,4" CornerRadius="6" Background="#FFE0E0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Status}" 
+                                       FontSize="11" 
+                                       Foreground="#FF4081" 
+                                       FontWeight="Bold"/>
+                                            </Border>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </Border>
 

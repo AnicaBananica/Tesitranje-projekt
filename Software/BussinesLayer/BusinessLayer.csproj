@@ -118,6 +118,7 @@
     <Compile Include="Services\OsvrtService.cs" />
     <Compile Include="Services\PasswordHasher.cs" />
     <Compile Include="Services\PdfService.cs" />
+    <Compile Include="Services\ToDoService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj">

@@ -115,6 +115,12 @@ namespace PlanIt.Resources
                     { "InvalidEmail", "Nevažeća email adresa" },
                     { "NoRecipients", "Molimo unesite barem jednu email adresu" },
                     { "Sending", "Slanje u tijeku..." },
+                    {"TodoTitle", "To-Do Lista"},
+{"AddTodo", "+ Novi Zadatak"},
+{"NoTasks", "Nema zadataka za ovaj događaj."},
+{"TaskName", "Naziv zadatka"},
+{"Deadline", "Rok"},
+{"StatusLabel", "Status"},
                 }
             },
             {
@@ -224,6 +230,12 @@ namespace PlanIt.Resources
                     { "InvalidEmail", "Invalid email address" },
                     { "NoRecipients", "Please enter at least one email address" },
                     { "Sending", "Sending..." },
+                    {"TodoTitle", "To-Do List"},
+{"AddTodo", "+ New Task"},
+{"NoTasks", "No tasks for this event."},
+{"TaskName", "Task name"},
+{"Deadline", "Deadline"},
+{"StatusLabel", "Status"}
                 }
             }
         };

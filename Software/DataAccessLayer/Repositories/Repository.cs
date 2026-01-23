@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using EntitiesLayer;
 
-namespace DataAccessLayer.EntityRepositories
+namespace DataAccessLayer.Repositories
 {
     public abstract class Repository<T> : IDisposable where T : class
     {

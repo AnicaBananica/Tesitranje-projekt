@@ -57,6 +57,7 @@
     <Compile Include="Repositories\OrganizatorRepository.cs" />
     <Compile Include="Repositories\OsvrtRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
+    <Compile Include="Repositories\ToDoRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EntitiesLayer\EntitiesLayer.csproj">
