@@ -128,7 +128,13 @@ namespace PlanIt.Resources
                     { "Add", "Dodaj" },
                     { "NoAssignmentsMessage", "Nema zaduženja za ovaj događaj." },
                     { "ResponsiblePerson", "Odgovorna osoba" },
-                    { "Description", "Opis" }
+                    { "Description", "Opis" },
+                    { "StatusTodo", "Za napraviti" },
+                    { "StatusInProgress", "U tijeku" },
+                    { "StatusDone", "Završeno" },
+                    { "To-do", "Za napraviti" },
+                    { "In Progress", "U tijeku" },
+                    { "Done", "Završeno" }
                 }
             },
             {
@@ -251,8 +257,13 @@ namespace PlanIt.Resources
                     { "Add", "Add" },
                     { "NoAssignmentsMessage", "No assignments for this event." },
                     { "ResponsiblePerson", "Responsible Person" },
-                    { "Description", "Description" }
-
+                    { "Description", "Description" },
+                    { "StatusTodo", "To-do" },
+                    { "StatusInProgress", "In Progress" },
+                    { "StatusDone", "Done" },
+                    { "To-do", "To-do" },
+                    { "In Progress", "In Progress" },
+                    { "Done", "Done" }
                 }
             }
         };

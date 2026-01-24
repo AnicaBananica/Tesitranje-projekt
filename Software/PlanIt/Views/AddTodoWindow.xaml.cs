@@ -32,6 +32,8 @@ namespace PlanIt.Views
             }
             else
             {
+                lblStatus.Visibility = Visibility.Collapsed;
+                cmbStatus.Visibility = Visibility.Collapsed;
                 dpRok.SelectedDate = DateTime.Now;
             }
         }
@@ -46,9 +48,9 @@ namespace PlanIt.Views
             btnSave.Content = LanguageManager.GetString("Save");
             btnCancel.Content = LanguageManager.GetString("Cancel");
 
-            cbiCreated.Content = LanguageManager.GetString("Created");
-            cbiHeld.Content = LanguageManager.GetString("Held");
-            cbiCancelled.Content = LanguageManager.GetString("Cancelled");
+            cbiTodo.Content = LanguageManager.GetString("StatusTodo");
+            cbiInProgress.Content = LanguageManager.GetString("StatusInProgress");
+            cbiDone.Content = LanguageManager.GetString("StatusDone");
             btnDelete.Content = LanguageManager.GetString("Delete");
         }
 
@@ -62,14 +64,14 @@ namespace PlanIt.Views
                 {
                     Naziv = txtNaziv.Text,
                     Rok = dpRok.SelectedDate ?? DateTime.Now,
-                    Status = "Created",
+                    Status = "To-do",
                     Dogadaj_id = _dogadajId
                 };
                 if (_todoServices.AddTodo(novi)) this.DialogResult = true;
             }
             else
             {
-                string databaseStatus = (cmbStatus.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Created";
+                string databaseStatus = (cmbStatus.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "To-do";
                 _existingTodo.Naziv = txtNaziv.Text;
                 _existingTodo.Rok = dpRok.SelectedDate ?? DateTime.Now;
                 _existingTodo.Status = databaseStatus;

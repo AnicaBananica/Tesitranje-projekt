@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -60,18 +61,8 @@ namespace PlanIt.Views
             lblDatumVrijeme.Text = LanguageManager.GetString("DateAndTime");
             lblStatus.Text = LanguageManager.GetString("Status");
             lblLokacija.Text = LanguageManager.GetString("Location");
-
             btnGeneratePDF.Content = LanguageManager.GetString("GeneratePDF");
             btnSendEmail.Content = LanguageManager.GetString("SendEmail");
-
-            if (_currentDogadaj.Datum < DateTime.Now)
-            {
-                txtStatusDisplay.Text = LanguageManager.GetString("Held");
-            }
-            else
-            {
-                txtStatusDisplay.Text = LanguageManager.GetString("Created");
-            }
             lblTodoTitle.Text = LanguageManager.GetString("TodoTitle");
             btnAddTodo.Content = LanguageManager.GetString("AddTodo");
             txtNoTasks.Text = LanguageManager.GetString("NoTasks");
@@ -167,13 +158,22 @@ namespace PlanIt.Views
         private void LoadTodoData()
         {
             var tasks = _todoService.GetTodosByDogadaj(_currentDogadaj.Dogadaj_id);
-            icTodoList.ItemsSource = tasks;
-            foreach (var t in tasks)
+            var sortedTasks = tasks.OrderBy(t => {
+                switch (t.Status)
+                {
+                    case "To-do": return 1;
+                    case "In Progress": return 2;
+                    case "Done": return 3;
+                    default: return 4; 
+                }
+            }).ToList();
+            foreach (var t in sortedTasks)
             {
                 t.Status = LanguageManager.GetString(t.Status);
             }
+            icTodoList.ItemsSource = sortedTasks;
 
-            txtNoTasks.Visibility = tasks.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            txtNoTasks.Visibility = sortedTasks.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
 
     

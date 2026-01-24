@@ -39,9 +39,9 @@
 
                 <TextBlock x:Name="lblStatus" Foreground="#888888" Margin="0,0,0,5"/>
                 <ComboBox x:Name="cmbStatus" Height="35" VerticalContentAlignment="Center">
-                    <ComboBoxItem x:Name="cbiCreated" Content="Created" Tag="Created"/>
-                    <ComboBoxItem x:Name="cbiHeld" Content="Held" Tag="Held"/>
-                    <ComboBoxItem x:Name="cbiCancelled" Content="Cancelled" Tag="Cancelled"/>
+                    <ComboBoxItem x:Name="cbiTodo" Content="To-do" Tag="To-do"/>
+                    <ComboBoxItem x:Name="cbiInProgress" Content="In Progress" Tag="In Progress"/>
+                    <ComboBoxItem x:Name="cbiDone" Content="Done" Tag="Done"/>
                 </ComboBox>
             </StackPanel>
 
