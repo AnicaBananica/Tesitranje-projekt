@@ -25,13 +25,6 @@ namespace DataAccessLayer.Repositories
             Context.Dispose();
         }
 
-        public virtual IQueryable<T> GetAll()
-        {
-            var query = from x in Entities
-                        select x;
-            return query;
-        }
-
         public virtual int Add(T entity, bool saveChanges = true)
         {
             Entities.Add(entity);

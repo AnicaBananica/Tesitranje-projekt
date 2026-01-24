@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using BusinessLogicLayer;
+using BussinesLayer.Services;
 using EntitiesLayer;
 using PlanIt.Resources;
 
@@ -14,6 +15,7 @@ namespace PlanIt.Views
         private DogadajServices _dogadajServices = new DogadajServices();
         private Dogadaj _currentDogadaj;
         private TodoService _todoService= new TodoService();
+        private ZaduzenjeService _zaduzenjeService= new ZaduzenjeService();
 
         public EventDetailsPage(Dogadaj dogadaj)
         {
@@ -73,6 +75,9 @@ namespace PlanIt.Views
             lblTodoTitle.Text = LanguageManager.GetString("TodoTitle");
             btnAddTodo.Content = LanguageManager.GetString("AddTodo");
             txtNoTasks.Text = LanguageManager.GetString("NoTasks");
+            lblZaduzenjaTitle.Text = LanguageManager.GetString("Assignments");
+            btnAddZaduzenje.Content = "+ " + LanguageManager.GetString("Add");
+            txtNoZaduzenja.Text = LanguageManager.GetString("NoAssignmentsMessage");
         }
 
         private void SetActiveTab(TextBlock activeTab)
@@ -103,6 +108,8 @@ namespace PlanIt.Views
 
         private void TabZaduzenja_Click(object sender, MouseButtonEventArgs e)
         {
+            LoadZaduzenjaData();
+
             SetActiveTab(tabZaduzenja);
             panelPregled.Visibility = Visibility.Collapsed;
             panelToDo.Visibility = Visibility.Collapsed;
@@ -219,6 +226,29 @@ namespace PlanIt.Views
             }
         }
 
-        
+        private void LoadZaduzenjaData()
+        {
+            var zaduzenja = _zaduzenjeService.GetZaduzenjaByDogadaj(_currentDogadaj.Dogadaj_id);
+
+            icZaduzenjaList.ItemsSource = null;
+            icZaduzenjaList.ItemsSource = zaduzenja;
+
+            txtNoZaduzenja.Visibility = zaduzenja.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void BtnEditZaduzenje_Click(object sender, RoutedEventArgs e)
+        {
+            var zaduzenje = (sender as Button).DataContext as Zaduzenje;
+            var win = new AddZaduzenjeWindow(_currentDogadaj.Dogadaj_id, zaduzenje);
+            win.Owner = Window.GetWindow(this);
+            if (win.ShowDialog() == true) LoadZaduzenjaData();
+        }
+
+        private void BtnAddZaduzenje_Click(object sender, RoutedEventArgs e)
+        {
+            var win = new AddZaduzenjeWindow(_currentDogadaj.Dogadaj_id);
+            win.Owner = Window.GetWindow(this);
+            if (win.ShowDialog() == true) LoadZaduzenjaData();
+        }
     }
 }

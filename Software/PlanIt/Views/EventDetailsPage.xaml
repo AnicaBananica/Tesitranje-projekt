@@ -300,8 +300,96 @@
                         Padding="25"
                         Visibility="Collapsed">
                     <StackPanel>
-                        <TextBlock Text="Zaduženja" FontSize="16" FontWeight="SemiBold" Foreground="#3C3C3C" Margin="0,0,0,20"/>
-                        <TextBlock Text="(Implementira kolega)" Foreground="#888888"/>
+                        <Grid Margin="0,0,0,15">
+                            <TextBlock x:Name="lblZaduzenjaTitle" 
+                   Text="Zaduženja" 
+                   FontSize="18" 
+                   FontWeight="SemiBold" 
+                   Foreground="#3C3C3C" 
+                   VerticalAlignment="Center"/>
+
+                            <Button x:Name="btnAddZaduzenje" 
+                Click="BtnAddZaduzenje_Click" 
+                Content="+ Dodaj"
+                HorizontalAlignment="Right" 
+                Background="Transparent" 
+                Foreground="#FF4081" 
+                BorderThickness="0" 
+                FontWeight="Bold" 
+                Cursor="Hand"/>
+                        </Grid>
+
+                        <TextBlock x:Name="txtNoZaduzenja" 
+               Text="Nema zaduženja za ovaj događaj." 
+               Foreground="#888888" 
+               FontStyle="Italic" 
+               Margin="0,0,0,10" 
+               Visibility="Collapsed"/>
+
+                        <ItemsControl x:Name="icZaduzenjaList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Click="BtnEditZaduzenje_Click" 
+                        Margin="0,0,0,10" 
+                        HorizontalContentAlignment="Stretch" 
+                        Cursor="Hand">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Setter Property="Background" Value="Transparent"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <Border x:Name="border" 
+                                                Background="#FAFAFA" 
+                                                BorderBrush="#F0F0F0" 
+                                                BorderThickness="1" 
+                                                CornerRadius="8" 
+                                                Padding="15">
+                                                                <ContentPresenter />
+                                                            </Border>
+                                                            <ControlTemplate.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter TargetName="border" Property="Background" Value="#F2F2F2"/>
+                                                                    <Setter TargetName="border" Property="BorderBrush" Value="#FF4081"/>
+                                                                </Trigger>
+                                                            </ControlTemplate.Triggers>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </Button.Style>
+
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Opis}" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#3C3C3C" 
+                                       FontSize="14"
+                                       TextWrapping="Wrap"/>
+                                                <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
+                                                    <TextBlock Text="👤 " FontSize="10" Foreground="#888888" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Odgovorna_osoba}" 
+                                           FontSize="12" 
+                                           Foreground="#888888"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <TextBlock Grid.Column="1" 
+                                   Text="⚙️" 
+                                   VerticalAlignment="Center" 
+                                   Foreground="#CCCCCC" 
+                                   Margin="10,0,0,0"/>
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </Border>
             </Grid>
