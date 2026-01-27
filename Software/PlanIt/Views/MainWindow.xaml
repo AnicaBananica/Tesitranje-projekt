@@ -98,6 +98,11 @@
                                 Style="{StaticResource MenuButton}"
                                 Margin="0,5,0,0"
                                 Click="BtnStatistika_Click"/>
+                        <Button x:Name="btnProfile" 
+                                Content="👤  Moj profil" 
+                                Style="{StaticResource MenuButton}"
+                                Margin="0,5,0,0"
+                                Click="BtnProfile_Click"/>                  
                     </StackPanel>
 
                     <StackPanel Grid.Row="2" Margin="15,0,15,20">

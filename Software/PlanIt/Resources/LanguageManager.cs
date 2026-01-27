@@ -134,7 +134,19 @@ namespace PlanIt.Resources
                     { "StatusDone", "Završeno" },
                     { "To-do", "Za napraviti" },
                     { "In Progress", "U tijeku" },
-                    { "Done", "Završeno" }
+                    { "Done", "Završeno" },
+                    { "MyProfile", "👤  Moj profil" },
+                    { "ProfileSettings", "Postavke profila" },
+                    { "CurrentUsername", "Trenutno korisničko ime" },
+                    { "NewUsername", "Novo korisničko ime" },
+                    { "EnterNewUsername", "Unesi novo korisničko ime" },
+                    { "ChangeUsername", "Promijeni korisničko ime" },
+                    { "UsernameChanged", "Korisničko ime uspješno promijenjeno!" },
+                    { "DeleteAccount", "Obriši račun" },
+                    { "DeleteAccountWarning", "Jeste li sigurni da želite obrisati svoj račun? Ova radnja je nepovratna i svi vaši događaji će biti obrisani." },
+                    { "AccountDeleted", "Račun uspješno obrisan!" },
+                    { "TypeDeleteToConfirm", "Upišite DELETE za potvrdu" },
+                    { "DangerZone", "Opasna zona" },
                 }
             },
             {
@@ -263,7 +275,19 @@ namespace PlanIt.Resources
                     { "StatusDone", "Done" },
                     { "To-do", "To-do" },
                     { "In Progress", "In Progress" },
-                    { "Done", "Done" }
+                    { "Done", "Done" },
+                    { "MyProfile", "👤  My Profile" },
+                    { "ProfileSettings", "Profile Settings" },
+                    { "CurrentUsername", "Current username" },
+                    { "NewUsername", "New username" },
+                    { "EnterNewUsername", "Enter new username" },
+                    { "ChangeUsername", "Change username" },
+                    { "UsernameChanged", "Username changed successfully!" },
+                    { "DeleteAccount", "Delete account" },
+                    { "DeleteAccountWarning", "Are you sure you want to delete your account? This action is irreversible and all your events will be deleted." },
+                    { "AccountDeleted", "Account deleted successfully!" },
+                    { "TypeDeleteToConfirm", "Type DELETE to confirm" },
+                    { "DangerZone", "Danger Zone" },
                 }
             }
         };

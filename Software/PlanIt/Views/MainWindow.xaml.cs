@@ -38,11 +38,18 @@ namespace PlanIt.Views
             MainFrame.Navigate(new StatisticsPage());
         }
 
+        private void BtnProfile_Click(object sender, RoutedEventArgs e)
+        {
+            SetActiveButton(btnProfile);
+            MainFrame.Navigate(new ProfilePage());
+        }
+
         private void SetActiveButton(Button activeButton)
         {
             btnHome.Style = (Style)FindResource("MenuButton");
             btnArhiva.Style = (Style)FindResource("MenuButton");
             btnStatistika.Style = (Style)FindResource("MenuButton");
+            btnProfile.Style = (Style)FindResource("MenuButton");
 
             activeButton.Style = (Style)FindResource("ActiveMenuButton");
         }
@@ -94,6 +101,10 @@ namespace PlanIt.Views
             {
                 MainFrame.Navigate(new StatisticsPage());
             }
+            else if (MainFrame.Content is ProfilePage)
+            {
+                MainFrame.Navigate(new ProfilePage());
+            }
             else if (MainFrame.Content is EventDetailsPage)
             {
                 MainFrame.Navigate(new EventsPage());
@@ -131,6 +142,7 @@ namespace PlanIt.Views
             btnHome.Content = LanguageManager.GetString("Home");
             btnArhiva.Content = LanguageManager.GetString("EventArchive");
             btnStatistika.Content = LanguageManager.GetString("EventStatistics");
+            btnProfile.Content = LanguageManager.GetString("MyProfile");
             btnLogout.Content = LanguageManager.GetString("Logout");
         }
     }
