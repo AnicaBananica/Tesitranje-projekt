@@ -27,6 +27,11 @@ namespace BussinesLayer.Services
             return _repository.GetByDogadajId(dogadajId);
         }
 
+        public string GetFullPath(string relativePath)
+        {
+            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
+        }
+
         public bool AddPhoto(int dogadajId, string sourceFilePath)
         {
             try
@@ -38,7 +43,7 @@ namespace BussinesLayer.Services
 
                 var foto = new Fotografije
                 {
-                    URL = destinationPath,
+                    URL = Path.Combine("Photos", fileName),
                     Datum_upload = DateTime.Now,
                     Dogadaj_id = dogadajId
                 };
@@ -53,7 +58,21 @@ namespace BussinesLayer.Services
 
         public bool DeletePhoto(int fotoId)
         {
-            return _repository.Delete(fotoId);
+            var foto = _repository.GetById(fotoId);
+
+            if (foto != null)
+            {
+                string fullPath = GetFullPath(foto.URL);
+
+                if (File.Exists(fullPath))
+                {
+                    File.Delete(fullPath);
+                }
+
+                return _repository.Delete(fotoId);
+            }
+
+            return false;
         }
     }
 }

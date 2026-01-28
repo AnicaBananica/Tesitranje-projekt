@@ -9,7 +9,7 @@ using System.Windows.Media;
 
 namespace PlanIt.Views
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window //Ana Bilić
     {
         public static Organizator CurrentUser { get; set; }
 

@@ -5,7 +5,7 @@ using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
-    public partial class ProfilePage : Page
+    public partial class ProfilePage : Page //Ana Bilić
     {
         private readonly ProfileService _profileService;
 

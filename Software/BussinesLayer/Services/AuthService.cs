@@ -3,7 +3,7 @@ using EntitiesLayer;
 
 namespace BussinesLayer.Services
 {
-    public class AuthService
+    public class AuthService //Ana Bilić
     {
         private readonly OrganizerRepository _organizatorRepository;
 

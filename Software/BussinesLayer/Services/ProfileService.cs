@@ -2,7 +2,7 @@
 
 namespace BussinesLayer.Services
 {
-    public class ProfileService
+    public class ProfileService //Ana Bilić
     {
         private readonly OrganizerRepository _repository;
 

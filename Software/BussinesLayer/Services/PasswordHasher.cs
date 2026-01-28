@@ -1,6 +1,6 @@
 ﻿namespace BussinesLayer.Services
 {
-    public static class PasswordHasher
+    public static class PasswordHasher //Ana Bilić
     {
         public static string HashPassword(string password)
         {

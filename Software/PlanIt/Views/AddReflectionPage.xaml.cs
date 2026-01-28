@@ -60,7 +60,8 @@ namespace PlanIt.Views
             {
                 if (!_photosToDelete.Contains(photo.Foto_id))
                 {
-                    AddPhotoToUI(photo.URL, photo.Foto_id, false);
+                    string fullPath = _fotografijeService.GetFullPath(photo.URL);
+                    AddPhotoToUI(fullPath, photo.Foto_id, false);
                 }
             }
 

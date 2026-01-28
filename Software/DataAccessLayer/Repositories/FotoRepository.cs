@@ -5,7 +5,7 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public class FotoRepository
+    public class FotoRepository //Ana Bilić
     {
         public List<Fotografije> GetByDogadajId(int dogadajId)
         {
@@ -37,6 +37,14 @@ namespace DataAccessLayer.Repositories
                     return context.SaveChanges() > 0;
                 }
                 return false;
+            }
+        }
+
+        public Fotografije GetById(int fotoId)
+        {
+            using (var context = new PlanitModel())
+            {
+                return context.Fotografijes.Find(fotoId);
             }
         }
     }

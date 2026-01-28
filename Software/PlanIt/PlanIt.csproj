@@ -149,8 +149,8 @@
     <Compile Include="Views\AddTodoWindow.xaml.cs">
       <DependentUpon>AddTodoWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\AddZaduzenjeWindow.xaml.cs">
-      <DependentUpon>AddZaduzenjeWindow.xaml</DependentUpon>
+    <Compile Include="Views\AddAssigmentWindow.xaml.cs">
+      <DependentUpon>AddAssigmentWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\ArchivePage.xaml.cs">
       <DependentUpon>ArchivePage.xaml</DependentUpon>
@@ -192,7 +192,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\AddZaduzenjeWindow.xaml">
+    <Page Include="Views\AddAssigmentWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

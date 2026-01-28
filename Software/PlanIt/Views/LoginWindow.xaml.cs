@@ -8,7 +8,7 @@ using System.Windows.Media;
 
 namespace PlanIt.Views
 {
-    public partial class LoginWindow : Window
+    public partial class LoginWindow : Window //Ana Bilić
     {
         private readonly AuthService _authService;
         private bool _loginPasswordVisible = false;
