@@ -1,8 +1,10 @@
-﻿using System.Windows;
+﻿using BussinesLayer.Services;
+using PlanIt.Resources;
+using System;
+using System.Windows;
+using System.Windows.Input;
 using System.Windows.Input;
 using System.Windows.Media;
-using BussinesLayer.Services;
-using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
@@ -182,6 +184,41 @@ namespace PlanIt.Views
             LanguageManager.SetLanguage("EN");
             UpdateLanguageUI();
             UpdateLanguage();
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.F1)
+            {
+                OpenHelp();
+            }
+        }
+
+        private void OpenHelp()
+        {
+            string helpPath = System.IO.Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory,
+                "Assets",
+                "PlanIt_Help.pdf");
+
+            if (System.IO.File.Exists(helpPath))
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = helpPath,
+                    UseShellExecute = true
+                });
+            }
+            else
+            {
+                MessageBox.Show(
+                    LanguageManager.CurrentLanguage == "HR"
+                        ? "Datoteka pomoći nije pronađena."
+                        : "Help file not found.",
+                    "Help",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
         }
 
         private void UpdateLanguageUI()

@@ -10,7 +10,8 @@
         ResizeMode="NoResize"
         WindowStyle="None"
         AllowsTransparency="True"
-        Background="Transparent">
+        Background="Transparent"
+        KeyDown="Window_KeyDown">
 
     <Window.Resources>
         <Style x:Key="PinkButton" TargetType="Button">
