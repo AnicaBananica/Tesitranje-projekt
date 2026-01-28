@@ -6,14 +6,14 @@ using EntitiesLayer;
 
 namespace BussinesLayer.Services
 {
-    public class FotografijeService
+    public class FotoService
     {
-        private readonly FotografijeRepository _repository;
+        private readonly FotoRepository _repository;
         private readonly string _photoFolder;
 
-        public FotografijeService()
+        public FotoService()
         {
-            _repository = new FotografijeRepository();
+            _repository = new FotoRepository();
             _photoFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Photos");
 
             if (!Directory.Exists(_photoFolder))

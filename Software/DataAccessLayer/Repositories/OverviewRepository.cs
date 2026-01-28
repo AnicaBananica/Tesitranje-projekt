@@ -4,7 +4,7 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public class OsvrtRepository
+    public class OverviewRepository
     {
         public List<Osvrt> GetByDogadajId(int dogadajId)
         {

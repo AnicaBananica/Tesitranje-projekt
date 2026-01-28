@@ -112,15 +112,15 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\AuthService.cs" />
-    <Compile Include="Services\DogadjajService.cs" />
+    <Compile Include="Services\EventService.cs" />
     <Compile Include="Services\EmailService.cs" />
-    <Compile Include="Services\FotografijeService.cs" />
-    <Compile Include="Services\OsvrtService.cs" />
+    <Compile Include="Services\FotoService.cs" />
+    <Compile Include="Services\OverviewService.cs" />
     <Compile Include="Services\PasswordHasher.cs" />
     <Compile Include="Services\PdfService.cs" />
     <Compile Include="Services\ProfileService.cs" />
     <Compile Include="Services\ToDoService.cs" />
-    <Compile Include="Services\ZaduzenjeService.cs" />
+    <Compile Include="Services\AssigmentService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj">

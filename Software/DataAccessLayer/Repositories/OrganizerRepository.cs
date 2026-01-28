@@ -3,7 +3,7 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public class OrganizatorRepository
+    public class OrganizerRepository
     {
         public Organizator GetByUsername(string username)
         {

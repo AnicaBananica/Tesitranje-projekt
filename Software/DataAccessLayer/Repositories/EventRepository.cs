@@ -7,9 +7,9 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public class DogadajRepository : Repository<Dogadaj>
+    public class EventRepository : Repository<Dogadaj>
     {
-        public DogadajRepository() : base(new PlanitModel())
+        public EventRepository() : base(new PlanitModel())
         {
         }
 

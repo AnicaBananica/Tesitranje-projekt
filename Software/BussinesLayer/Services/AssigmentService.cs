@@ -8,11 +8,11 @@ using EntitiesLayer;
 
 namespace BussinesLayer.Services
 {
-    public class ZaduzenjeService
+    public class AssigmentService
     {
         public List<Zaduzenje> GetZaduzenjaByDogadaj(int dogadajId)
         {
-            using (var repo = new ZaduzenjeRepository())
+            using (var repo = new AssigmentRepository())
             {
                 return repo.GetByDogadaj(dogadajId).ToList();
             }
@@ -20,7 +20,7 @@ namespace BussinesLayer.Services
 
         public bool AddZaduzenje(Zaduzenje zaduzenje)
         {
-            using (var repo = new ZaduzenjeRepository())
+            using (var repo = new AssigmentRepository())
             {
                 return repo.Add(zaduzenje) > 0;
             }
@@ -28,7 +28,7 @@ namespace BussinesLayer.Services
 
         public bool UpdateZaduzenje(Zaduzenje zaduzenje)
         {
-            using (var repo = new ZaduzenjeRepository())
+            using (var repo = new AssigmentRepository())
             {
                 return repo.Update(zaduzenje) > 0;
             }
@@ -36,7 +36,7 @@ namespace BussinesLayer.Services
 
         public bool RemoveZaduzenje(Zaduzenje zaduzenje)
         {
-            using (var repo = new ZaduzenjeRepository())
+            using (var repo = new AssigmentRepository())
             {
                 return repo.Remove(zaduzenje) > 0;
             }

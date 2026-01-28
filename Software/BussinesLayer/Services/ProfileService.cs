@@ -4,11 +4,11 @@ namespace BussinesLayer.Services
 {
     public class ProfileService
     {
-        private readonly OrganizatorRepository _repository;
+        private readonly OrganizerRepository _repository;
 
         public ProfileService()
         {
-            _repository = new OrganizatorRepository();
+            _repository = new OrganizerRepository();
         }
 
         public bool ChangeUsername(int userId, string newUsername)

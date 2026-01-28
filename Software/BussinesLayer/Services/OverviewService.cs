@@ -4,13 +4,13 @@ using EntitiesLayer;
 
 namespace BussinesLayer.Services
 {
-    public class OsvrtService
+    public class OverviewService
     {
-        private readonly OsvrtRepository _repository;
+        private readonly OverviewRepository _repository;
 
-        public OsvrtService()
+        public OverviewService()
         {
-            _repository = new OsvrtRepository();
+            _repository = new OverviewRepository();
         }
 
         public Osvrt GetByDogadajId(int dogadajId)

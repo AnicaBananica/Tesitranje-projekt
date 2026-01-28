@@ -52,13 +52,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Repositories\DogadajRepository.cs" />
-    <Compile Include="Repositories\FotografijeRepository.cs" />
-    <Compile Include="Repositories\OrganizatorRepository.cs" />
-    <Compile Include="Repositories\OsvrtRepository.cs" />
+    <Compile Include="Repositories\EventRepository.cs" />
+    <Compile Include="Repositories\FotoRepository.cs" />
+    <Compile Include="Repositories\OrganizerRepository.cs" />
+    <Compile Include="Repositories\OverviewRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
     <Compile Include="Repositories\ToDoRepository.cs" />
-    <Compile Include="Repositories\ZaduzenjeRepository.cs" />
+    <Compile Include="Repositories\AssigmentRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EntitiesLayer\EntitiesLayer.csproj">

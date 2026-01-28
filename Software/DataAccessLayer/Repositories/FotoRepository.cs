@@ -5,7 +5,7 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public class FotografijeRepository
+    public class FotoRepository
     {
         public List<Fotografije> GetByDogadajId(int dogadajId)
         {

@@ -13,9 +13,9 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public class ZaduzenjeRepository : Repository<Zaduzenje>
+    public class AssigmentRepository : Repository<Zaduzenje>
     {
-        public ZaduzenjeRepository() : base(new PlanitModel()) { }
+        public AssigmentRepository() : base(new PlanitModel()) { }
 
         public override int Update(Zaduzenje entity, bool saveChanges = true)
         {
