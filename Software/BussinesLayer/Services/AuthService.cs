@@ -5,11 +5,11 @@ namespace BussinesLayer.Services
 {
     public class AuthService
     {
-        private readonly OrganizatorRepository _organizatorRepository;
+        private readonly OrganizerRepository _organizatorRepository;
 
         public AuthService()
         {
-            _organizatorRepository = new OrganizatorRepository();
+            _organizatorRepository = new OrganizerRepository();
         }
 
         public Organizator Login(string username, string password)

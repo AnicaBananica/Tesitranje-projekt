@@ -16,7 +16,7 @@ namespace PlanIt.Views
         private DogadajServices _dogadajServices = new DogadajServices();
         private Dogadaj _currentDogadaj;
         private TodoService _todoService= new TodoService();
-        private ZaduzenjeService _zaduzenjeService= new ZaduzenjeService();
+        private AssigmentService _zaduzenjeService= new AssigmentService();
 
         public EventDetailsPage(Dogadaj dogadaj)
         {

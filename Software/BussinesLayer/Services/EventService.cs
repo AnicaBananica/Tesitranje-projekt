@@ -13,7 +13,7 @@ namespace BusinessLogicLayer
 
         public List<Dogadaj> GetDogadajiByOrganizer(int organizerId)
         {
-            using (var repo = new DogadajRepository())
+            using (var repo = new EventRepository())
             {
                 return repo.GetDogadjajiByOrganiser(organizerId).ToList();
             }
@@ -21,7 +21,7 @@ namespace BusinessLogicLayer
 
         public Dogadaj GetDogadajById(int dogadajId)
         {
-            using (var repo = new DogadajRepository())
+            using (var repo = new EventRepository())
             {
                 return repo.GetDogadjajById(dogadajId).FirstOrDefault();
             }
@@ -30,7 +30,7 @@ namespace BusinessLogicLayer
         public bool AddDogadaj(Dogadaj dogadaj)
         {
             bool isSuccessful = false;
-            using (var repo = new DogadajRepository())
+            using (var repo = new EventRepository())
             {
                 int affectedRows = repo.Add(dogadaj);
                 isSuccessful = affectedRows > 0;
@@ -41,7 +41,7 @@ namespace BusinessLogicLayer
         public bool UpdateDogadaj(Dogadaj dogadaj)
         {
             bool isSuccessful = false;
-            using (var repo = new DogadajRepository())
+            using (var repo = new EventRepository())
             {
                 int affectedRows = repo.Update(dogadaj);
                 isSuccessful = affectedRows > 0;
@@ -54,7 +54,7 @@ namespace BusinessLogicLayer
             bool isSuccessful = false;
             if (dogadaj != null)
             {
-                using (var repo = new DogadajRepository())
+                using (var repo = new EventRepository())
                 {
                     int affectedRows = repo.Remove(dogadaj);
                     isSuccessful = affectedRows > 0;
@@ -65,7 +65,7 @@ namespace BusinessLogicLayer
 
         public List<Dogadaj> GetPastDogadjajiByOrganizer(int organizerId)
         {
-            using (var repo = new DogadajRepository())
+            using (var repo = new EventRepository())
             {
                 return repo.GetPastDogadjajiByOrganizer(organizerId).ToList();
             }
@@ -73,7 +73,7 @@ namespace BusinessLogicLayer
 
         public List<Dogadaj> GetFutureDogadjajiByOrganizer(int organizerId)
         {
-            using (var repo = new DogadajRepository())
+            using (var repo = new EventRepository())
             {
                 return repo.GetFutureDogadjajiByOrganizer(organizerId).ToList();
             }

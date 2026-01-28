@@ -8,7 +8,7 @@ namespace PlanIt.Views
 {
     public partial class AddZaduzenjeWindow : Window
     {
-        private ZaduzenjeService _service = new ZaduzenjeService();
+        private AssigmentService _service = new AssigmentService();
         private Zaduzenje _existingZaduzenje;
         private int _dogadajId;
 

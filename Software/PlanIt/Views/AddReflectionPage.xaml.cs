@@ -16,8 +16,8 @@ namespace PlanIt.Views
     public partial class AddReflectionPage : Page
     {
         private Dogadaj _currentDogadaj;
-        private OsvrtService _osvrtService;
-        private FotografijeService _fotografijeService;
+        private OverviewService _osvrtService;
+        private FotoService _fotografijeService;
         private List<string> _newPhotoPaths = new List<string>();
         private List<int> _photosToDelete = new List<int>();
         private List<Fotografije> _existingPhotos = new List<Fotografije>();
@@ -26,8 +26,8 @@ namespace PlanIt.Views
         {
             InitializeComponent();
             _currentDogadaj = dogadaj;
-            _osvrtService = new OsvrtService();
-            _fotografijeService = new FotografijeService();
+            _osvrtService = new OverviewService();
+            _fotografijeService = new FotoService();
 
             txtEventName.Text = dogadaj.Naziv;
             txtReflection.TextChanged += TxtReflection_TextChanged;
