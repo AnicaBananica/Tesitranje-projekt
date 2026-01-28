@@ -36,7 +36,7 @@
                 <Button x:Name="btnDelete" Click="BtnDelete_Click" Content="Obriši" Background="Transparent" Foreground="#FF5252" BorderThickness="0" FontWeight="Bold" Visibility="Collapsed"/>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal">
-                    <Button x:Name="btnCancel" Content="Odustani" Click="BtnCancel_Click" Margin="0,0,10,0" Width="80"/>
+                    <Button x:Name="btnCancel" Content="Odustani" Click="BtnCancel_Click" Margin="0,0,10,0" Width="90"/>
                     <Button x:Name="btnSave" Content="Spremi" Click="BtnSave_Click" Width="100" Background="#FF4081" Foreground="White"/>
                 </StackPanel>
             </Grid>

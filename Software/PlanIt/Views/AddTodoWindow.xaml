@@ -46,52 +46,17 @@
             </StackPanel>
 
             <Grid Grid.Row="2" Margin="0,20,0,0">
-                <Button x:Name="btnDelete" 
-                        Click="BtnDelete_Click" 
-                        HorizontalAlignment="Left"
-                        Background="Transparent" 
-                        Foreground="#FF5252" 
-                        BorderThickness="0" 
-                        FontWeight="Bold" 
-                        Cursor="Hand"
-                        Visibility="Collapsed"/>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="btnDelete" Click="BtnDelete_Click" Content="Obriši" Background="Transparent" Foreground="#FF5252" BorderThickness="0" FontWeight="Bold" Visibility="Collapsed"/>
 
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button x:Name="btnCancel" 
-                            Click="BtnCancel_Click" 
-                            Background="Transparent" 
-                            BorderThickness="0" 
-                            Foreground="#888888" 
-                            Margin="0,0,10,0" 
-                            Cursor="Hand"/>
 
-                    <Button x:Name="btnSave" 
-                            Click="BtnSave_Click" 
-                            Width="100" 
-                            Height="35" 
-                            Cursor="Hand">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Background" Value="#FF4081"/>
-                                <Setter Property="Foreground" Value="White"/>
-                                <Setter Property="FontWeight" Value="SemiBold"/>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border Background="{TemplateBinding Background}" CornerRadius="8">
-                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                            </Border>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                                <Style.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#E91E63"/>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
-                    </Button>
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <Button x:Name="btnCancel" Content="Odustani" Click="BtnCancel_Click" Margin="0,0,10,0" Width="90"/>
+                    <Button x:Name="btnSave" Content="Spremi" Click="BtnSave_Click" Width="100" Background="#FF4081" Foreground="White"/>
                 </StackPanel>
             </Grid>
         </Grid>

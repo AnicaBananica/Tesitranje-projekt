@@ -93,7 +93,7 @@ namespace PlanIt.Views
         private void BtnDeleteAccount_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show(
-                LanguageManager.GetString("DeleteAccountWarning") + "\n\n" + LanguageManager.GetString("TypeDeleteToConfirm"),
+                LanguageManager.GetString("DeleteAccountWarning") ,
                 LanguageManager.GetString("Confirm"),
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);

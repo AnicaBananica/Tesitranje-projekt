@@ -123,6 +123,9 @@ namespace PlanIt.Resources
                     {"StatusLabel", "Status"},
                     {"EditEvent","Uredi događaj" },
                     { "ConfirmDeleteTask", "Jeste li sigurni da želite obrisati ovaj zadatak?" },
+                    { "ConfirmDeleteZaduzenje", "Jeste li sigurni da želite obrisati ovo zaduženje?" },
+                                        { "ConfirmDeleteTODO", "Jeste li sigurni da želite obrisati ovaj TO-DO?" },
+
                     { "DeleteError", "Greška pri brisanju." },
                     { "Assignments", "Zaduženja" },
                     { "Add", "Dodaj" },
@@ -264,6 +267,9 @@ namespace PlanIt.Resources
                     {"StatusLabel", "Status"},
                     {"EditEvent","Edit event" },
                     { "ConfirmDeleteTask", "Are you sure you want to delete this task?" },
+                     { "ConfirmDeleteZaduzenje", "Are you sure you want to delete this assignment?" },
+                                         { "ConfirmDeleteTODO", "Are you sure you want to delete this TO-DO?" },
+
                     { "DeleteError", "Error while deleting." },
                     { "Assignments", "Assignments" },
                     { "Add", "Add" },

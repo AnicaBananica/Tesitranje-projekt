@@ -66,7 +66,7 @@ namespace PlanIt.Views
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
-            if (MessageBox.Show(LanguageManager.GetString("ConfirmDelete"), "", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+            if (MessageBox.Show(LanguageManager.GetString("ConfirmDeleteZaduzenje"), "", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
             {
                 _service.RemoveZaduzenje(_existingZaduzenje);
                 this.DialogResult = true;

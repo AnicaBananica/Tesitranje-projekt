@@ -89,7 +89,7 @@ namespace PlanIt.Views
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
-            var confirmMsg = LanguageManager.GetString("ConfirmDeleteTask") ?? "Are you sure?";
+            var confirmMsg = LanguageManager.GetString("ConfirmDeleteTODO") ?? "Are you sure?";
             var confirmTitle = LanguageManager.GetString("Delete") ?? "Delete";
 
             if (MessageBox.Show(confirmMsg, confirmTitle, MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
