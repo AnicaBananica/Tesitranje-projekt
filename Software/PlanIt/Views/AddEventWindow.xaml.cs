@@ -6,7 +6,7 @@ using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
-    public partial class AddEventWindow : Window
+    public partial class AddEventWindow : Window //Marina Jendrašić
     {
         private DogadajServices _services = new DogadajServices();
         private Dogadaj _existingDogadaj;

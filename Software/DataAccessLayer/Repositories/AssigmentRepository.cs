@@ -13,7 +13,7 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public class AssigmentRepository : Repository<Zaduzenje>
+    public class AssigmentRepository : Repository<Zaduzenje> //Marina Jendrašić
     {
         public AssigmentRepository() : base(new PlanitModel()) { }
 

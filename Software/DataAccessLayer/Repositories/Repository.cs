@@ -8,7 +8,7 @@ using EntitiesLayer;
 
 namespace DataAccessLayer.Repositories
 {
-    public abstract class Repository<T> : IDisposable where T : class
+    public abstract class Repository<T> : IDisposable where T : class //Marina Jendrašić- kopirano iz materijala na kolegiju
     {
         protected PlanitModel Context { get; set; }
 

@@ -7,7 +7,7 @@ using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
-    public partial class AddTodoWindow : Window
+    public partial class AddTodoWindow : Window //Marina Jendrašić
     {
         private TodoService _todoServices = new TodoService();
         private int _dogadajId;

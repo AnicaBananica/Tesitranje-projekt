@@ -8,7 +8,7 @@ using EntitiesLayer;
 
 namespace BusinessLogicLayer
 {
-    public class DogadajServices
+    public class DogadajServices //Marina Jendrašić
     {
 
         public List<Dogadaj> GetDogadajiByOrganizer(int organizerId)

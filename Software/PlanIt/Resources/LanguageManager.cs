@@ -2,7 +2,7 @@
 
 namespace PlanIt.Resources
 {
-    public static class LanguageManager
+    public static class LanguageManager //Ana Bilić (struktura), Marija Bilić (pojedini prijevodi), Marina Jendrašić (pojedini prijevodi)
     {
         public static string CurrentLanguage { get; private set; } = "HR";
 

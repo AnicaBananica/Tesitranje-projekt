@@ -11,7 +11,7 @@ using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
-    public partial class EventDetailsPage : Page
+    public partial class EventDetailsPage : Page //Marina Jendrašić, Ana Bilić (unaprijeđenje dizajna)
     {
         private DogadajServices _dogadajServices = new DogadajServices();
         private Dogadaj _currentDogadaj;

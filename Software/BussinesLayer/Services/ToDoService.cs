@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace BusinessLogicLayer
 {
-    public class TodoService
+    public class TodoService //Marina Jendrašić
     {
         public List<TODO_lista> GetTodosByDogadaj(int dogadajId)
         {

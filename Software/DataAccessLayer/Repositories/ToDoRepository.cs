@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace DataAccessLayer.Repositories
 {
-    public class TodoRepository : Repository<TODO_lista>
+    public class TodoRepository : Repository<TODO_lista> //Marina Jendrašić
     {
         public TodoRepository() : base(new PlanitModel()) { }
 

@@ -6,7 +6,7 @@ using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
-    public partial class AddZaduzenjeWindow : Window
+    public partial class AddZaduzenjeWindow : Window //Marina Jendrašić
     {
         private AssigmentService _service = new AssigmentService();
         private Zaduzenje _existingZaduzenje;

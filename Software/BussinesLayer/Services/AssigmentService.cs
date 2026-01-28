@@ -8,7 +8,7 @@ using EntitiesLayer;
 
 namespace BussinesLayer.Services
 {
-    public class AssigmentService
+    public class AssigmentService //Marina Jendrašić
     {
         public List<Zaduzenje> GetZaduzenjaByDogadaj(int dogadajId)
         {
