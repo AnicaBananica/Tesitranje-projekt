@@ -6,7 +6,7 @@ using EntitiesLayer;
 
 namespace BussinesLayer.Services
 {
-    public class EmailService
+    public class EmailService // Marija Bilić
     {
         private readonly string _senderEmail = "bilicmarija2004@gmail.com";
         private readonly string _appPassword = "bolennbdmoaqixvj";

@@ -6,7 +6,7 @@ using EntitiesLayer;
 
 namespace BussinesLayer.Services
 {
-    public class PdfService
+    public class PdfService // Marija Bilić
     {
         private readonly string _outputFolder;
         private readonly string _logoPath;

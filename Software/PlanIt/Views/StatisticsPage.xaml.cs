@@ -6,7 +6,7 @@ using PlanIt.Resources;
 
 namespace PlanIt.Views
 {
-    public partial class StatisticsPage : Page
+    public partial class StatisticsPage : Page // Marija Bilić
     {
         private DogadajServices _dogadajServices = new DogadajServices();
 
