@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccessLayer", "DataAcce
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLayer", "BussinesLayer\BusinessLayer.csproj", "{2136C558-CAD4-45F1-A5C7-31E835C1E39B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcceptanceTests", "AcceptanceTests\AcceptanceTests.csproj", "{AEED384F-702C-4D40-A373-75519DF47F85}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{2136C558-CAD4-45F1-A5C7-31E835C1E39B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2136C558-CAD4-45F1-A5C7-31E835C1E39B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2136C558-CAD4-45F1-A5C7-31E835C1E39B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEED384F-702C-4D40-A373-75519DF47F85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEED384F-702C-4D40-A373-75519DF47F85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEED384F-702C-4D40-A373-75519DF47F85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEED384F-702C-4D40-A373-75519DF47F85}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
