@@ -124,7 +124,7 @@ namespace AcceptanceTests.Features
         await testRunner.GivenAsync("the PlanIt application is running", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 8
-        await testRunner.AndAsync("I am logged in as \"ana123\" with password \"lozinka123\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+        await testRunner.AndAsync("I am logged in as \"test\" with password \"test123\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
 #line hidden
         }
         
